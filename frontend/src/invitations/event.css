@@ -12,7 +12,6 @@
 .iv-front,
 .iv-world,
 .iv-door,
-.iv-flight,
 .iv-fall,
 .iv-envelope {
   position: absolute;
@@ -157,14 +156,7 @@
   box-shadow: 0 0 85px #0006;
   container-type: inline-size;
 }
-.iv-book {
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none;
-  overscroll-behavior: contain;
-}
+
 .iv-page {
   position: relative;
   display: grid;
@@ -173,8 +165,6 @@
   overflow: clip;
   min-height: 100%;
   height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   background: #eddcc3;
 }
 .iv-page > .iv-art {
@@ -205,9 +195,7 @@
   font-size: clamp(14px, 3.7cqw, 20px);
   line-height: 1.6;
 }
-.iv-page.is-here .iv-content {
-  animation: iv-up 1s ease both;
-}
+
 .iv-content h2 {
   font:
     500 7.6cqw/1.22 IvSerif,
@@ -482,25 +470,6 @@
 .iv-theme-seal.iv-open .iv-door {
   transition-delay: 0.95s, 1.8s;
 }
-.iv-flight {
-  animation: iv-through 3s ease-in-out both;
-  z-index: 3;
-}
-.iv-theme-palace .iv-flight {
-  animation-duration: 4.8s;
-}
-.iv-theme-palace .iv-flight i {
-  position: absolute;
-  inset: 0 50% 0 0;
-  background: repeating-linear-gradient(90deg, #190b0e, #643633 12%, #2a0c13 23%);
-  border-right: 4px solid #ce9657;
-  animation: iv-drape 2s ease-in-out forwards;
-}
-.iv-theme-palace .iv-flight i:last-child {
-  inset: 0 0 0 50%;
-  animation-direction: normal;
-  --dir: 100%;
-}
 .iv-nav {
   position: absolute;
   z-index: 3;
@@ -547,42 +516,12 @@
   left: auto;
   right: 12px;
 }
-@keyframes iv-drape {
-  to {
-    transform: translateX(var(--dir, -100%));
-  }
-}
-@keyframes iv-through {
-  0%,
-  20% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.7);
-    visibility: hidden;
-  }
-}
 @keyframes iv-approach {
   from {
     transform: scale(1.15);
   }
   to {
     transform: scale(1);
-  }
-}
-@keyframes iv-up {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes iv-fall {
@@ -598,7 +537,6 @@
     animation: none !important;
     transition: none !important;
   }
-  .iv-flight,
   .iv-fall {
     display: none;
   }

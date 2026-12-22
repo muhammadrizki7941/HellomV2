@@ -34,7 +34,7 @@ class InvitationTest extends TestCase
             $t->string('email');
             $t->string('role');
         });
-        foreach (['create_api_tokens_table', 'create_audit_logs_table', 'create_ps_rental_tables', 'create_invitation_tables'] as $name) {
+        foreach (['create_api_tokens_table', 'create_audit_logs_table', 'create_ps_rental_tables', 'create_invitation_tables', 'add_soundtrack_to_invitation_themes'] as $name) {
             (require glob(database_path('migrations/*_'.$name.'.php'))[0])->up();
         }
         foreach (['owner', 'stranger', 'admin'] as $name) {
@@ -201,6 +201,39 @@ class InvitationTest extends TestCase
         $this->postJson(self::A.'/themes', ['id' => $id, 'version' => 1, 'cover' => null, 'active' => false] + $theme)->assertOk();
         $this->getJson(self::P)->assertJsonCount(5, 'data.themes');
         $this->getJson(self::A)->assertJsonPath('data.themes.5.version', 2)->assertJsonPath('data.themes.5.cover', null);
+    }
+
+    public function test_soundtrack_is_admin_only_and_updates_existing_invitations(): void
+    {
+        $id = $this->buy();
+        $this->activate($id);
+        $path = self::U."/projects/$id";
+        $slug = $this->getJson($path)->json('data.slug');
+        $this->putJson($path, ['action' => 'save', 'revision' => 1] + $this->fields)->assertOk();
+        $this->putJson($path, ['action' => 'publish', 'revision' => 2, 'approved' => true])->assertOk();
+        $upload = fn ($body) => ['type' => 'soundtrack', 'name' => 'lagu.mp3', 'bytes' => strlen($body),
+            'offset' => 0, 'part' => UploadedFile::fake()->createWithContent('part.bin', $body)];
+        $headers = ['Accept' => 'application/json'];
+        $mp3 = str_repeat("\xff\xfb\x90\x64".str_repeat("\0", 413), 5);
+        $this->post(self::U.'/upload', $upload($mp3), $headers)->assertForbidden();
+        $this->withToken('admin')->post(self::A.'/upload', $upload('not music'), $headers)->assertUnprocessable();
+        $key = $this->post(self::A.'/upload', $upload($mp3), $headers)->assertOk()->json('data.key');
+        $theme = $this->getJson(self::A)->assertJsonCount(1, 'data.tracks')->json('data.themes.0');
+        $theme['sections'] = explode(',', $theme['sections']);
+        $theme['soundtrack'] = Str::random(40);
+        $this->postJson(self::A.'/themes', $theme)->assertUnprocessable();
+        $theme['soundtrack'] = $key;
+        $this->postJson(self::A.'/themes', $theme)->assertOk();
+        $this->withoutToken()->getJson(self::P)->assertJsonCount(0, 'data.tracks')
+            ->assertJsonPath('data.themes.0.soundtrack', $key);
+        $event = self::P."/events/$slug";
+        $url = $this->postJson($event)->assertOk()->json('data.theme.soundtrack_url');
+        $this->get($url)->assertOk();
+        $this->get(strtok($url, '?'))->assertNotFound();
+        $theme['soundtrack'] = null;
+        $theme['version']++;
+        $this->withToken('admin')->postJson(self::A.'/themes', $theme)->assertOk();
+        $this->withoutToken()->postJson($event)->assertOk()->assertJsonMissingPath('data.theme.soundtrack_url');
     }
 
     public function test_media_ownership_and_signed_access(): void

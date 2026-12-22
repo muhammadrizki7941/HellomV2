@@ -360,6 +360,16 @@ export default function Editor({ order: o, admin }: { order: Order; admin: boole
             ))}
           </div>
           {picker('music', 'Musik milik Anda · MP3, M4A atau OGG hingga 12 MB')}
+          {!preview && (f.music || p.theme.soundtrack_url) && (
+            <>
+              <span>{f.music ? 'Musik pribadi' : 'Musik bawaan tema'}</span>
+              <audio
+                controls
+                preload="none"
+                src={media(f.music ? p.urls[f.music] : p.theme.soundtrack_url)}
+              />
+            </>
+          )}
           {f.music && <button onClick={() => change({ music: '' })}>Lepas musik</button>}
         </>
       )}
@@ -433,7 +443,11 @@ export default function Editor({ order: o, admin }: { order: Order; admin: boole
           Berikutnya →
         </button>
       )}
-      {preview && createPortal(<Experience invite={p} onClose={() => setPreview(false)} />, document.body)}
+      {preview &&
+        createPortal(
+          <Experience invite={{ ...p, fields: f }} onClose={() => setPreview(false)} />,
+          document.body,
+        )}
     </div>
   );
 }

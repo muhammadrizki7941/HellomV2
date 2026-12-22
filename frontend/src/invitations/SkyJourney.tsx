@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import {
   filmPath,
-  localFilms,
   hasFilm,
   FilmCover,
   FilmCaption,
@@ -23,7 +22,7 @@ import {
 import { media, sample, type Fields, type Invite, type Theme } from './api';
 import './sky.css';
 
-export const hasSkyMotion = (theme: Theme) => theme.design === 'sky' && localFilms;
+export const hasSkyMotion = (theme: Theme) => theme.design === 'sky';
 const first = (name?: string) => name?.trim().split(/\s+/)[0] || '…';
 const date = (s?: string) =>
   s
@@ -162,14 +161,14 @@ function Caption({ index, fields: f, portrait }: { index: number; fields: Fields
 
 type Props = {
   invite: Invite;
-  demo: boolean;
+  track?: string;
   reduced: boolean;
   close?: () => void;
   onError: () => void;
   sections: string[];
   content: (block: string) => ReactNode;
 };
-export function SkyJourney({ invite, demo, reduced, close, onError, sections, content }: Props) {
+export function SkyJourney({ invite, track, reduced, close, onError, sections, content }: Props) {
   const { fields: f, theme, urls } = invite;
   const path = filmPath(theme.design);
   const still = (i: number) => path + 'scene-' + i + '.webp';
@@ -192,10 +191,10 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
   const [slow, setSlow] = useState(false);
   const [motion, setMotion] = useState(!reduced);
   const [rejected, setRejected] = useState(false);
-  const custom = f.music ? media(urls[f.music]) : undefined;
+  const pauseAt = useRef<number | null>(null);
   const portrait = f.portrait ? media(urls[f.portrait]) : undefined;
   const cover = theme.cover ? urls[theme.cover] || theme.cover_url : theme.cover_url;
-  const hasAudio = demo || !!custom;
+
   const hasRsvp = sections.includes('rsvp');
 
   useEffect(() => {
@@ -219,6 +218,10 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
     let id = 0,
       last = -1;
     function tick(t: number) {
+      if (pauseAt.current !== null && t >= pauseAt.current && !el!.seeking) {
+        pauseAt.current = null;
+        el!.pause();
+      }
       const index = scenes.reduce((a, s, i) => (t >= s.start ? i : a), 0);
       if (last !== index) {
         last = index;
@@ -273,22 +276,33 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
     if (ended || el.ended) {
       seek(0);
     }
-    el.muted = muted || !!custom || !demo;
+    el.muted = true;
+    pauseAt.current = null;
     setRejected(false);
     setWaiting(el.readyState < 3);
     void el.play().catch((e) => {
       if (e.name !== 'AbortError') {
+        sound.current?.pause();
         setRejected(true);
         setWaiting(false);
       }
     });
-    if (sound.current) void sound.current.play().catch(() => setMuted(true));
+    if (!muted) startSound();
+  }
+  function startSound() {
+    const audio = sound.current;
+    if (!audio) return;
+    if (audio.paused)
+      void audio.play().catch((e) => {
+        if (e.name !== 'AbortError') setMuted(true);
+      });
   }
   function seek(t: number) {
+    pauseAt.current = null;
     const el = video.current;
     if (!el) return;
     el.currentTime = t;
-    if (sound.current && sound.current.duration) sound.current.currentTime = t % sound.current.duration;
+    if (!t && sound.current) sound.current.currentTime = 0;
     setEnded(false);
   }
   function jump(i: number) {
@@ -297,19 +311,34 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
       return;
     }
     const target = scenes[i];
-    seek(playing ? target.start : target.cue);
+    setRejected(false);
+    seek(target.start);
     setChapter(i);
+    // With playback paused, still travel through the shot and stop at its reading cue.
+    if (!playing && video.current) {
+      pauseAt.current = target.cue;
+      if (!muted) startSound();
+      void video.current.play().catch(() => {
+        sound.current?.pause();
+        seek(target.cue);
+        setRejected(true);
+      });
+    }
   }
   function details() {
     resume.current = playing;
     video.current?.pause();
+    sound.current?.pause();
     sheet.current?.showModal();
     sheet.current?.scrollTo(0, 0);
   }
   useEffect(() => {
     const el = video.current;
     const hide = () => {
-      if (document.hidden) el?.pause();
+      if (document.hidden) {
+        el?.pause();
+        sound.current?.pause();
+      }
     };
     document.addEventListener('visibilitychange', hide);
     return () => document.removeEventListener('visibilitychange', hide);
@@ -330,7 +359,9 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
           (playing ? ' sky-playing' : '')
         }
       >
-        {custom && <audio ref={sound} loop src={custom} muted={muted} preload="none" />}
+        {track && (
+          <audio ref={sound} loop src={track} muted={muted} preload="none" onError={() => setMuted(true)} />
+        )}
         <video
           ref={video}
           className="sky-film"
@@ -339,15 +370,21 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
           controls={false}
           preload="none"
           poster={still(0)}
-          muted={muted || !!custom || !demo}
+          muted
           onPlay={() => setPlaying(true)}
           onPause={() => {
             setPlaying(false);
             sound.current?.pause();
             ready();
           }}
-          onWaiting={() => setWaiting(true)}
-          onPlaying={ready}
+          onWaiting={() => {
+            setWaiting(true);
+            sound.current?.pause();
+          }}
+          onPlaying={() => {
+            ready();
+            if (!muted) startSound();
+          }}
           onCanPlay={ready}
           onEnded={() => {
             setEnded(true);
@@ -433,11 +470,15 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
                 >
                   <ChevronRight />
                 </button>
-                {hasAudio && (
+                {track && (
                   <button
                     type="button"
                     aria-label={muted ? 'Putar musik' : 'Matikan musik'}
-                    onClick={() => setMuted(!muted)}
+                    onClick={() => {
+                      if (muted) startSound();
+                      else sound.current?.pause();
+                      setMuted(!muted);
+                    }}
                   >
                     {muted ? <VolumeX /> : <Volume2 />}
                   </button>
@@ -463,6 +504,7 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
                 onClick={() => {
                   setOpened(true);
                   if (motion) play();
+                  else if (!muted) startSound();
                 }}
               >
                 <MailOpen size={16} />
@@ -478,6 +520,7 @@ export function SkyJourney({ invite, demo, reduced, close, onError, sections, co
           data-lenis-prevent=""
           onClose={() => {
             if (resume.current) play();
+            else if (!motion && !muted) startSound();
           }}
         >
           <header>

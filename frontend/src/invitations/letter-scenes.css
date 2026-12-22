@@ -1,0 +1,365 @@
+/* The monogram coordinates are percentages of the entire rectified frame. */
+.iv-front.letter-cover:after {
+  display: none;
+}
+.seal-cover,
+.letter-blush .letter-start video,
+.letter-blush .letter-end-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.wax-name {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  color: #70381d;
+  font: 5.4cqw/1 IvScript;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px #fff0c5;
+  pointer-events: none;
+}
+.is-open .letter-start video {
+  transition: opacity 0.65s;
+}
+.letter-blush .letter-start .letter-title {
+  top: 20%;
+  padding-inline: 14%;
+}
+.letter-blush .letter-stage {
+  width: min(100vw, 56.25dvh);
+}
+.letter-blush .letter-thanks {
+  background: var(--paper) url('/invite-films/v1/surat-mawar/scene-1.webp') center/100% 100%;
+  padding-top: 49cqw;
+}
+.letter-blush .page-couple .iv-content:before {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 470/268;
+  background: url('/invite-films/v1/surat-mawar/lake.webp') center/cover;
+  mask-image: linear-gradient(transparent, black 10% 73%, transparent);
+}
+
+.letter-blush .letter-section {
+  isolation: isolate;
+}
+.letter-blush .depth-pane > .letter-section:before,
+.letter-blush .depth-pane > .letter-section:after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  height: 46cqw;
+  pointer-events: none;
+  z-index: -1;
+  background: url('/invite-films/v1/surat-mawar/scene-1.webp') center bottom / 100% auto no-repeat;
+  mask-image:
+    radial-gradient(ellipse 35% 99% at bottom left, black 36%, transparent 98%),
+    radial-gradient(ellipse 35% 99% at bottom right, black 36%, transparent 98%);
+  mix-blend-mode: multiply;
+}
+.letter-blush .depth-pane > .letter-section:after {
+  top: 0;
+  bottom: auto;
+  transform: rotate(180deg);
+  height: 34cqw;
+  mask-image: radial-gradient(ellipse 35% 99% at bottom left, black 16%, transparent 96%);
+}
+.letter-blush .depth-pane:nth-child(even) > .letter-section:after {
+  transform: scaleY(-1);
+}
+.letter-blush .depth-pane > .page-events .iv-content {
+  width: 99%;
+  padding: 0;
+}
+.letter-blush .page-events .iv-date h2 {
+  font-size: 5.7cqw;
+  margin: 1cqw auto;
+}
+.letter-blush .page-events .iv-date p {
+  margin: 1cqw auto;
+}
+.letter-blush .page-events .iv-date + .iv-date {
+  margin: 0;
+  padding-top: 3cqw;
+}
+.letter-blush .page-events .iv-content:after {
+  width: min(65cqw, 34dvh);
+  margin-inline: auto;
+}
+.letter-blush .page-attire .letter-attire img {
+  width: 100%;
+  mask-image: linear-gradient(transparent, black 10% 92%, transparent);
+}
+.letter-blush .letter-attire em {
+  font-size: 7.4cqw;
+}
+.letter-blush .depth-pane:nth-child(even) .letter-section {
+  background-color: #f6e1d3;
+}
+.letter-blush .letter-response {
+  width: 84%;
+  line-height: 1.6;
+}
+.letter-response > button {
+  width: 32%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin: 6cqw auto;
+  mix-blend-mode: multiply;
+}
+.letter-response > button img {
+  width: 100%;
+  mask-image: radial-gradient(ellipse, black 60%, transparent 73%);
+}
+.rose-response {
+  margin: auto;
+  width: min(93vw, 470px);
+  max-height: 85dvh;
+  background: #f6e1d5;
+  border: none;
+  color: var(--dye);
+  border-radius: 18px;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+.rose-response::backdrop {
+  background: #210a18c9;
+}
+.rose-response > button {
+  display: block;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 8px;
+}
+.letter-response .rose-response .iv-content {
+  width: 100%;
+  color: inherit;
+}
+.letter-dark .palace-portrait,
+.letter-dark .palace-closing,
+.letter-dark .depth-pane .palace-together {
+  background: #2a1712 url('/invite-films/v1/pendopo-senja/portrait.webp') center 44%/137% auto no-repeat;
+}
+.letter-dark .depth-pane .letter-photo .palace-together,
+.letter-dark .depth-pane .letter-mini.palace-together {
+  background-image: url('/invite-films/v1/pendopo-senja/together.webp');
+  background-size: 146% auto;
+  mask-image: none;
+}
+.letter-dark .depth-pane .letter-photo .palace-together:after,
+.letter-dark .palace-portrait:after,
+.letter-dark .palace-closing:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#241410 14%, transparent 30% 57%, #241410 76%);
+}
+.letter-dark .depth-pane .letter-mini.palace-together {
+  background-size: cover;
+  aspect-ratio: 428/390;
+  width: 58cqw;
+}
+.letter-dark .palace-closing {
+  background-image: url('/invite-films/v1/pendopo-senja/closing.webp');
+  background-position: center 34%;
+}
+.letter-dark .depth-pane > .letter-section {
+  background: radial-gradient(ellipse at top, #754e37, transparent 76%), #412415;
+  border: 0;
+  color: #fff6dd;
+  isolation: isolate;
+}
+.letter-dark .depth-pane > .page-quote {
+  background: #432414 url('/invite-films/v1/pendopo-senja/kayon.webp') top center/100% auto no-repeat;
+  padding-top: 48cqw;
+}
+.letter-dark .depth-pane > :is(.page-couple, .page-gift, .page-gallery, .page-rsvp) {
+  background: linear-gradient(#bfd2df, #e4e6de 45%, #542b1a 45%);
+}
+.letter-dark .depth-pane > :is(.page-couple, .page-gift, .page-gallery, .page-rsvp):before,
+.letter-dark .depth-pane > :is(.page-couple, .page-gift, .page-gallery, .page-rsvp):after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20%;
+  background: url('/invite-films/v1/pendopo-senja/wayang.webp') bottom center/100% 102% no-repeat;
+  z-index: -1;
+}
+.letter-dark .depth-pane > :is(.page-couple, .page-gift, .page-gallery, .page-rsvp):after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.letter-dark :is(.page-couple, .page-gift, .page-gallery, .page-rsvp) .iv-content {
+  width: 69cqw;
+  background: #fff9ef;
+  border: 1.1cqw double #bd9061;
+  border-radius: 7cqw;
+  padding: 6cqw 4cqw;
+  color: #462712;
+  box-shadow: 0 2cqw 8cqw #1e090a66;
+}
+.letter-dark .palace-family img {
+  width: 32cqw;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 4cqw;
+  display: block;
+  margin: 3cqw auto;
+}
+.letter-dark .palace-family h2 {
+  font-size: 6.3cqw;
+}
+.letter-dark .palace-family i {
+  display: block;
+  font: italic 7cqw Georgia;
+  margin: 4cqw auto;
+}
+.letter-dark .iv-date:before {
+  background: url('/invite-films/v1/pendopo-senja/house.webp') center/cover;
+  height: 22cqw;
+  mix-blend-mode: luminosity;
+}
+.letter-dark .letter-attire img {
+  display: none;
+}
+.letter .letter-stage .letter-buttons {
+  background: #2a1114be;
+  gap: 2px;
+  padding: 3px 6px;
+}
+.letter .letter-buttons button {
+  border: 0;
+  box-shadow: none;
+}
+.letter .letter-stage.is-opening .letter-buttons {
+  left: auto;
+  right: 4%;
+  transform: none;
+}
+.letter .letter-stage.is-opening .letter-buttons button {
+  gap: 4px;
+}
+.letter .depth-pane.arrive {
+  animation-name: paper-enter;
+}
+.letter .depth-pane.depart {
+  z-index: 1;
+  animation-name: paper-leave;
+}
+.letter .reversing .depth-pane.arrive {
+  z-index: 1;
+  animation-name: paper-leave;
+}
+.letter .reversing .depth-pane.depart {
+  z-index: 0;
+  animation-name: paper-enter;
+}
+.letter .depth-pane.arrive > *,
+.letter .reversing .depth-pane.depart > * {
+  animation: none;
+}
+.letter .depth-pane.arrive .iv-content,
+.letter .depth-pane.arrive .letter-script,
+.letter .depth-pane.arrive .letter-title,
+.letter .reversing .depth-pane.depart .iv-content,
+.letter .reversing .depth-pane.depart .letter-script {
+  animation: paper-reveal var(--tempo);
+}
+.letter .reversing .depth-pane.depart :is(.iv-content, .letter-script) {
+  animation-direction: reverse;
+}
+.letter .reversing .depth-pane.arrive :is(.iv-content, .letter-script, .letter-title) {
+  animation: none;
+}
+
+.letter .depth-passage {
+  z-index: 2;
+}
+.letter .depth-pane.arrive .palace-together,
+.letter .reversing .depth-pane.depart .palace-together {
+  animation: paper-reveal var(--tempo);
+}
+.letter .reversing .depth-pane.depart .palace-together {
+  animation-direction: reverse;
+}
+.letter .reversing .depth-pane.arrive .palace-together {
+  animation: none;
+}
+.letter .depth-passage i {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  inset: -3% 0;
+}
+.letter-dark .depth-passage i {
+  background: url('/invite-films/v1/pendopo-senja/wayang.webp') left/17% 100% no-repeat;
+  mask-image: linear-gradient(90deg, black 4%, transparent 17%);
+}
+.letter-blush .depth-passage i {
+  background: url('/invite-films/v1/surat-mawar/lake.webp') bottom left/170% auto no-repeat;
+  mask-image: radial-gradient(ellipse 44% 47% at bottom left, black 25%, transparent 80%);
+}
+.letter .depth-passage i:nth-child(2) {
+  transform: translateZ(-65cqw) scaleX(-1);
+}
+.letter .depth-passage i:nth-child(3) {
+  transform: translateZ(-154cqw) rotate(180deg);
+}
+@keyframes paper-enter {
+  0% {
+    opacity: 0;
+    transform: translateZ(-140cqw) scale(1.57);
+  }
+  50% {
+    transform: translateZ(-65cqw) scale(1.45);
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+@keyframes paper-leave {
+  from {
+    transform: translateZ(0);
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.98;
+  }
+  66%,
+  100% {
+    transform: translateZ(117cqw);
+    opacity: 0;
+  }
+}
+@keyframes paper-reveal {
+  0%,
+  14% {
+    transform: perspective(125cqw) translateZ(-162cqw);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(125cqw) translateZ(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-open .letter-start video {
+    transition: none;
+  }
+}

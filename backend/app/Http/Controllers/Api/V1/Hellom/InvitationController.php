@@ -36,19 +36,28 @@ class InvitationController extends BaseApiController
         $admin = I::admin($r);
         $themes = I::table('themes')->when(! $admin, fn ($q) => $q->where('active', true))->orderBy('id')->get();
         foreach ($themes as $t) {
+            if (! empty($t->soundtrack)) {
+                $t->soundtrack_url = I::mediaUrl($t->soundtrack);
+            }
             if ($t->cover) {
                 $t->cover_url = I::mediaUrl($t->cover);
             }
         }
+        $tracks = [];
         $items = [];
         if ($admin) {
+            $tracks = I::table('media')->where('type', 'soundtrack')->whereNull('project_id')
+                ->whereColumn('bytes', 'received')->orderByDesc('id')->get(['key', 'name']);
+            foreach ($tracks as $track) {
+                $track->url = I::mediaUrl($track->key);
+            }
             $items = I::table('media')->where('type', 'reference')->whereColumn('bytes', 'received')->orderByDesc('id')->get(['id', 'key', 'name', 'notes', 'bytes']);
             foreach ($items as $m) {
                 $m->url = I::mediaUrl($m->key);
             }
         }
 
-        return $this->result(['themes' => $themes, 'references' => $items, 'demo' => app()->environment('local', 'testing')]);
+        return $this->result(['themes' => $themes, 'references' => $items, 'tracks' => $tracks, 'demo' => app()->environment('local', 'testing')]);
     }
 
     public function theme(Request $r)
@@ -60,10 +69,14 @@ class InvitationController extends BaseApiController
             'assistance' => 'required|integer|between:0,100000000', 'days' => 'required|integer|between:1,3650',
             'active' => 'required|boolean', 'sections' => 'required|array|min:2|max:7',
             'sections.*' => 'required|distinct|in:quote,couple,events,story,gallery,gift,rsvp',
-            'cover' => 'nullable|string|size:40']);
+            'soundtrack' => 'nullable|string|size:40', 'cover' => 'nullable|string|size:40']);
         abort_unless(in_array('couple', $d['sections']) && in_array('events', $d['sections']), 422, 'Bagian pasangan dan acara wajib ada.');
         if (! empty($d['cover'])) {
             abort_unless(I::table('media')->where('type', 'cover')->where('key', $d['cover'])->whereColumn('bytes', 'received')->exists(), 422);
+        }
+        if (! empty($d['soundtrack'])) {
+            abort_unless(I::table('media')->whereNull('project_id')->where('type', 'soundtrack')
+                ->where('key', $d['soundtrack'])->whereColumn('bytes', 'received')->exists(), 422, 'Lagu tema tidak tersedia.');
         }
         $d['sections'] = implode(',', $d['sections']);
         $d['updated_at'] = now();
@@ -215,17 +228,17 @@ class InvitationController extends BaseApiController
 
     public function upload(Request $r)
     {
-        $d = $r->validate(['type' => 'required|in:reference,cover,photo,music', 'order' => 'nullable|integer', 'name' => 'required|string|max:180',
+        $d = $r->validate(['type' => 'required|in:reference,cover,photo,music,soundtrack', 'order' => 'nullable|integer', 'name' => 'required|string|max:180',
             'key' => 'nullable|string|size:40', 'bytes' => 'required|integer|min:1', 'offset' => 'required|integer|min:0', 'part' => 'required|file|max:1024']);
         $type = $d['type'];
-        if (in_array($type, ['reference', 'cover'])) {
+        if (in_array($type, ['reference', 'cover', 'soundtrack'])) {
             abort_unless(I::admin($r), 403);
             $pid = null;
         } else {
             $pid = I::project($r, (int) ($d['order'] ?? 0))->id;
         }
         $max = match ($type) {
-            'reference' => 128,'music' => 12,default => 5
+            'reference' => 128, 'music', 'soundtrack' => 12, default => 5
         };
         abort_if($d['bytes'] > $max * 1048576, 422, "Maksimal $max MB.");
 
@@ -260,7 +273,7 @@ class InvitationController extends BaseApiController
                 $mime = mime_content_type($path);
                 $valid = match ($type) {
                     'reference' => in_array($mime, ['video/mp4', 'video/quicktime', 'video/webm']),
-                    'music' => in_array($mime, ['audio/mpeg', 'audio/mp4', 'audio/x-m4a', 'audio/ogg']),
+                    'music', 'soundtrack' => in_array($mime, ['audio/mpeg', 'audio/mp4', 'audio/x-m4a', 'audio/ogg']),
                     default => in_array($mime, ['image/jpeg', 'image/png', 'image/webp']) && ($info = @getimagesize($path)) && $info[0] * $info[1] <= 30000000,
                 };
                 if (! $valid) {

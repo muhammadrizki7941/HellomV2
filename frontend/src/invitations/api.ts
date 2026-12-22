@@ -32,6 +32,8 @@ export type Theme = {
   sections: string;
   cover?: string;
   cover_url?: string;
+  soundtrack?: string | null;
+  soundtrack_url?: string;
 };
 export type Fields = {
   bride?: string;
@@ -98,6 +100,7 @@ export type Order = {
 };
 export type Catalog = {
   themes: Theme[];
+  tracks: { key: string; name: string; url: string }[];
   references: { id: number; url: string; name: string; notes: string }[];
   demo: boolean;
 };
@@ -126,7 +129,7 @@ export async function upload(
   progress: (n: number) => void,
   id?: number,
 ) {
-  const max = type === 'reference' ? 128 : type === 'music' ? 12 : 5;
+  const max = type === 'reference' ? 128 : ['music', 'soundtrack'].includes(type) ? 12 : 5;
   if (!file.size || file.size > max * 1048576) throw Error('Pilih file maksimal ' + max + ' MB.');
   let result = { key: '', received: 0, url: '' };
   while (result.received < file.size) {

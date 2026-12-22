@@ -1,0 +1,230 @@
+.depth-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 145cqw;
+  perspective-origin: 50% 45%;
+  isolation: isolate;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  --tempo: 1.65s cubic-bezier(0.38, 0.05, 0.14, 1) both;
+  --rim: #ffdfa4;
+}
+.letter-blush .depth-stage {
+  --rim: #b06655;
+}
+.depth-pane {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.depth-pane[hidden] {
+  display: none;
+}
+.depth-pane.arrive {
+  animation: depth-in var(--tempo);
+}
+.depth-pane.arrive,
+.depth-pane.depart {
+  overflow: clip;
+  pointer-events: none;
+  transform-origin: 50% 45%;
+}
+.depth-pane.arrive > *,
+.reversing .depth-pane.depart > * {
+  animation: depth-focus var(--tempo);
+}
+.reversing .depth-pane.depart > * {
+  animation-direction: reverse;
+}
+.reversing .depth-pane.arrive > * {
+  animation: none;
+}
+@keyframes depth-focus {
+  from {
+    transform: scale(1.45);
+    filter: blur(6px);
+  }
+  65% {
+    filter: blur(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.depth-pane.depart {
+  animation: depth-out var(--tempo);
+}
+.reversing .depth-pane.arrive {
+  animation: depth-out var(--tempo) reverse;
+}
+.reversing .depth-pane.depart {
+  animation: depth-in var(--tempo) reverse;
+}
+.depth-passage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  animation: depth-through var(--tempo);
+}
+.reversing .depth-passage {
+  animation-direction: reverse;
+}
+.depth-passage i {
+  position: absolute;
+  inset: 3% 4% -26%;
+  border-radius: 50% 50% 0 0 / 33% 33% 0 0;
+  border: 0.6cqw double var(--rim);
+  outline: 1px solid var(--rim);
+  outline-offset: 1.4cqw;
+  box-shadow:
+    0 0 5cqw #ffe29866,
+    inset 0 0 6cqw #ffe29844;
+  animation: depth-gleam var(--tempo);
+}
+.depth-passage i:nth-child(2) {
+  transform: translateZ(-95cqw);
+}
+.depth-passage i:nth-child(3) {
+  transform: translateZ(-190cqw);
+}
+.depth-passage b {
+  position: absolute;
+  width: 1.3cqw;
+  height: 2.3cqw;
+  border-radius: 90% 8%;
+  background: linear-gradient(30deg, var(--rim), #fff8db);
+  box-shadow: 0 0 2cqw var(--rim);
+  animation: depth-gleam var(--tempo);
+}
+@keyframes depth-gleam {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.84;
+  }
+}
+@keyframes depth-through {
+  from {
+    transform: translate3d(-3%, 3%, -92cqw) rotateZ(-4deg);
+  }
+  to {
+    transform: translate3d(3%, -1%, 370cqw) rotateZ(2deg);
+  }
+}
+@keyframes depth-in {
+  0% {
+    transform: translate3d(5%, -6%, -290cqw) rotateY(-10deg);
+    opacity: 0;
+    border-radius: 50%;
+  }
+  35% {
+    opacity: 0.96;
+    border-radius: 50% 50% 32% 32%;
+    box-shadow:
+      0 0 0 2px var(--rim),
+      0 0 32px #ffe7ba;
+  }
+  85% {
+    border-radius: 12%;
+  }
+  100% {
+    transform: translateZ(0);
+    opacity: 1;
+  }
+}
+@keyframes depth-out {
+  0% {
+    transform: translateZ(0);
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  58%,
+  100% {
+    transform: translate3d(-3%, 5%, 117cqw) rotateY(6deg);
+    opacity: 0;
+  }
+}
+.letter .depth-pane > .letter-section {
+  min-height: 100%;
+  padding: 12cqw 6cqw 23cqw;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  margin: auto;
+  width: 100%;
+  border-radius: 0;
+}
+.letter .depth-pane > .letter-photo {
+  height: 100%;
+}
+.letter .depth-pane .letter-photo .iv-art {
+  top: 0;
+  background-size: 301% 100%;
+}
+.letter .depth-pane .letter-thanks {
+  padding-bottom: max(24cqw, 95px);
+}
+.letter .depth-pane .letter-section:before {
+  display: none;
+}
+.letter .depth-pane .letter-section .iv-content {
+  padding-bottom: 8cqw;
+}
+.letter .depth-pane .iv-content {
+  animation: none;
+}
+.letter .depth-pane .letter-photo .iv-art {
+  animation: none;
+}
+.letter .letter-stage .letter-buttons {
+  height: auto;
+  inset: auto auto max(2dvh, env(safe-area-inset-bottom)) 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  flex-direction: row;
+  align-items: center;
+  z-index: 4;
+  gap: 5px;
+  border-radius: 50px;
+  background: #281015cd;
+  padding: 4px;
+  font: 600 12px system-ui;
+  color: white;
+}
+.letter .letter-buttons button {
+  background: none;
+  margin: 0;
+  justify-content: center;
+}
+.letter .letter-buttons button:disabled {
+  opacity: 0.4;
+}
+.depth-stage .iv-content {
+  max-height: none;
+  overflow: visible;
+}
+.depth-stage .iv-page {
+  height: auto;
+  min-height: 100%;
+  padding: 11cqw 0;
+}
+.depth-stage .iv-page.is-here .iv-content {
+  animation: none;
+}
+.iv-theme-sky .depth-stage .iv-page .iv-content {
+  max-height: none;
+  margin-bottom: 9dvh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-stage * {
+    animation: none !important;
+  }
+}

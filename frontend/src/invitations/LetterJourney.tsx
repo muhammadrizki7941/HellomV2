@@ -1,8 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
-import { ArrowUp, ChevronDown, MailOpen, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
+  MailOpen,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import { media, type Invite, type Fields } from './api';
-import { filmPath, localFilms } from './InvitationFilms';
+import { DepthStage, useChapters } from './DepthStage';
+import { filmPath } from './InvitationFilms';
+import sealTrack from './seal-track.json';
 import './letter.css';
+import './letter-scenes.css';
 
 function names(f: Fields) {
   const a = f.bride?.split(' ')[0] || '…',
@@ -33,19 +46,20 @@ export function LetterTitle({ f, palace = false }: { f: Fields; palace?: boolean
   );
 }
 
-function Envelope({ initials }: { initials: string }) {
+// Driven by the actual video clock so the monogram stays on the wax during a stall.
+function sealPose(t: number) {
+  const n = t * 30;
+  const i = Math.min(Math.floor(n / 3), sealTrack.length - 2);
+  const [start, x, y] = sealTrack[i];
+  const [end, x2, y2] = sealTrack[i + 1];
+  const mix = Math.min(1, (n - start) / (end - start));
+  return { left: x + (x2 - x) * mix + '%', top: y + (y2 - y) * mix + '%' };
+}
+function Wax({ f }: { f: Fields }) {
   return (
-    <div className="folds" aria-hidden="true">
-      {['west', 'east', 'south', 'north'].map((s, i) => (
-        <div className={'fold fold-' + s} key={s}>
-          <div>
-            <span>❦</span>
-          </div>
-          {i === 3 && <strong className="stamp">{initials}</strong>}
-        </div>
-      ))}
-      <div className="sunburst" />
-    </div>
+    <span className="wax-name" style={sealPose(0)}>
+      {names(f).initials}
+    </span>
   );
 }
 export function LetterCover({ f, image, palace }: { f: Fields; image?: string; palace: boolean }) {
@@ -54,7 +68,7 @@ export function LetterCover({ f, image, palace }: { f: Fields; image?: string; p
       {image || palace ? (
         <>
           <div
-            className="iv-art iv-couple"
+            className="iv-art palace-portrait"
             style={
               image
                 ? {
@@ -68,7 +82,10 @@ export function LetterCover({ f, image, palace }: { f: Fields; image?: string; p
           <LetterTitle f={f} palace />
         </>
       ) : (
-        <Envelope initials={names(f).initials} />
+        <>
+          <img className="seal-cover" src={filmPath('seal') + 'scene-0.webp'} alt="" />
+          <Wax f={f} />
+        </>
       )}
     </div>
   );
@@ -79,19 +96,7 @@ export function Attire({ dress }: { dress: string }) {
     <div className="letter-attire">
       <em>Dress Code</em>
       <p>{dress}</p>
-      <svg viewBox="0 0 186 110" aria-hidden="true">
-        <g fill="#2e171d">
-          <path d="M72 11 82 6 92 9 102 6 113 11 119 54 111 56 106 28 108 62 104 62 103 104 94 104 92 62 90 104 81 104 79 62 76 62 78 28 73 56 66 54Z" />
-          <path d="M81 6 92 33 102 6 92 3Z" fill="#fff5e6" />
-          <path d="M87 7 97 12V7L87 12Z" />
-          <path d="M78 12 92 39 106 12M92 39V60" stroke="#c99473" strokeWidth=".8" fill="none" />
-          <path d="M30 7 36 4Q47 19 55 4L61 8 55 30Q67 76 75 95Q50 108 14 96Q28 59 35 30Z" />
-          <path d="M132 6Q142 15 154 6L151 29Q162 70 175 98Q143 106 114 99Q132 64 135 29Z" />
-        </g>
-        <g stroke="#d6986c" strokeWidth="1.5" fill="none">
-          <path d="M34 31H56M135 30H151M36 5Q47 26 55 5M43 47 35 92M142 46 133 96" />
-        </g>
-      </svg>
+      <img src={filmPath('seal') + 'attire.webp'} alt="" />
     </div>
   );
 }
@@ -107,18 +112,42 @@ type Props = {
 export function LetterJourney({ invite, sections, content, close, track, reduced, cover }: Props) {
   const { theme, fields: f, urls } = invite;
   const palace = theme.design === 'palace',
-    film = palace && localFilms && !reduced;
+    film = !reduced;
   const { initials, a, b } = names(f);
   const [phase, setPhase] = useState<'closed' | 'opening' | 'open'>('closed');
   const [music, setMusic] = useState(false);
-  const [last, setLast] = useState(false);
+
   const [fallback, setFallback] = useState(!film);
   const audio = useRef<HTMLAudioElement>(null),
-    video = useRef<HTMLVideoElement>(null),
-    scroll = useRef<HTMLDivElement>(null);
+    video = useRef<HTMLVideoElement>(null);
   const open = phase === 'open',
     closed = phase === 'closed';
-  const src = filmPath('palace');
+  const chapters = sections.flatMap((s) => {
+    if (s !== 'events') return [s];
+    return [
+      'countdown',
+      ...(palace ? ['akad', ...(f.time2 ? ['reception'] : [])] : ['events']),
+      ...(f.dress ? ['attire'] : []),
+    ];
+  });
+  const pages = ['welcome', ...(palace ? ['photo'] : []), ...chapters, 'closing'];
+  const { index, auto, move, setAuto } = useChapters(pages, open, reduced);
+  const last = index === pages.length - 1;
+  const src = filmPath(theme.design);
+  const wax = useRef<HTMLSpanElement>(null);
+  const response = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = video.current;
+    const node = wax.current;
+    if (!el || !node || phase !== 'opening') return;
+    let frame = 0;
+    const paint = () => {
+      Object.assign(node.style, sealPose(el.currentTime));
+      frame = requestAnimationFrame(paint);
+    };
+    paint();
+    return () => cancelAnimationFrame(frame);
+  }, [phase]);
   const picture = f.portrait ? urls[f.portrait] : cover;
   const portraitStyle = picture
     ? {
@@ -134,7 +163,7 @@ export function LetterJourney({ invite, sections, content, close, track, reduced
   }
   function finish() {
     const el = video.current;
-    if (el && !el.ended) {
+    if (el && (!el.ended || !palace)) {
       el.pause();
       setFallback(true);
     }
@@ -142,44 +171,34 @@ export function LetterJourney({ invite, sections, content, close, track, reduced
   }
   useEffect(() => {
     if (phase !== 'opening') return;
-    const id = setTimeout(
-      () => {
-        if (film && !fallback && video.current?.currentTime) return;
+    const el = video.current;
+    let previous = -1;
+    const id = window.setInterval(() => {
+      if (!el || el.currentTime === previous || (!el.currentTime && el.readyState < 2)) {
+        el?.pause();
         setFallback(true);
         setPhase('open');
-      },
-      film ? 8500 : palace ? 1600 : 5300,
-    );
-    return () => clearTimeout(id);
-  }, [phase, film, fallback, palace]);
+      } else previous = el.currentTime;
+    }, 8500);
+    return () => clearInterval(id);
+  }, [phase]);
   function start() {
     if (track && !music) toggle();
     setPhase(reduced ? 'open' : 'opening');
     if (film && video.current) {
       setFallback(false);
       video.current.currentTime = 0;
-      void video.current.play().catch(() => {
+      void video.current.play().catch((error) => {
+        if (error.name === 'AbortError') return;
         setFallback(true);
         setPhase('open');
       });
     }
   }
-  function next() {
-    const el = scroll.current;
-    if (!el) return;
-    const target = Array.from(el.children).find((c) => (c as HTMLElement).offsetTop > el.scrollTop + 12) as
-      | HTMLElement
-      | undefined;
-    el.scrollTo({
-      top: last ? 0 : (target?.offsetTop ?? el.scrollHeight),
-      behavior: reduced ? 'instant' : 'smooth',
-    });
-  }
   function restart() {
-    scroll.current?.scrollTo(0, 0);
-    setLast(false);
     setPhase('closed');
     audio.current?.pause();
+    if (audio.current) audio.current.currentTime = 0;
   }
   return (
     <div
@@ -204,17 +223,9 @@ export function LetterJourney({ invite, sections, content, close, track, reduced
             onPause={() => setMusic(false)}
           />
         )}
-        <div
-          className="letter-scroll"
-          ref={scroll}
-          inert={!open}
-          tabIndex={0}
-          onScroll={(e) => {
-            const el = e.currentTarget;
-            setLast(el.scrollTop + el.clientHeight >= el.scrollHeight - 6);
-          }}
-        >
+        <DepthStage active={open} index={index} move={move} reduced={reduced} pause={() => setAuto(false)}>
           <section className="letter-start">
+            <img className="letter-end-frame" src={src + (palace ? 'scene-4.webp' : 'scene-1.webp')} alt="" />
             {film && (
               <video
                 src={src + 'journey.mp4'}
@@ -228,43 +239,69 @@ export function LetterJourney({ invite, sections, content, close, track, reduced
                   setFallback(true);
                   setPhase((p) => (p === 'closed' ? p : 'open'));
                 }}
-                style={{ visibility: fallback ? 'hidden' : 'visible' }}
+                style={{ opacity: fallback ? 0 : 1 }}
               />
             )}
-            {palace && fallback && localFilms && (
-              <img className="letter-end-frame" src={src + 'scene-4.webp'} alt="" />
+            {!palace && !open && (
+              <span className="wax-name" ref={wax} style={sealPose(0)}>
+                {initials}
+              </span>
             )}
             <LetterTitle f={f} palace={palace} />
           </section>
           {palace && (
             <div className="letter-photo">
-              <div className="iv-art iv-couple" style={portraitStyle} />
+              <div className="iv-art palace-together" style={portraitStyle} />
             </div>
           )}
-          {sections.map((s) => (
+          {chapters.map((s) => (
             <section key={s} className={'letter-section page-' + s}>
               {palace && s === 'quote' && <strong className="letter-mono">{initials}</strong>}
-              {palace && s === 'couple' && !f.portrait && (
-                <div className="letter-mini iv-couple" style={portraitStyle} />
+              {s === 'countdown' && (
+                <>
+                  {palace && <div className="letter-mini palace-together" style={portraitStyle} />}
+                  <h2 className="letter-script">{palace ? 'Save the Date' : 'The Celebration Begins In'}</h2>
+                  <time>{names(f).date}</time>
+                </>
               )}
-              {s === 'events' && (
-                <h2 className="letter-script">{palace ? 'Save the Date' : 'Our Wedding Day'}</h2>
-              )}
-              {s === 'rsvp' && !palace ? (
-                <details className="letter-response">
-                  <summary>
-                    <strong className="stamp">RSVP</strong>
-                    <span>Konfirmasi kehadiran</span>
-                  </summary>
-                  {content(s)}
-                </details>
+              {s === 'events' && <h2 className="letter-script">Schedule of Events</h2>}
+              {palace && s === 'couple' ? (
+                <div className="iv-content palace-family">
+                  <h2>Bride &amp; Groom</h2>
+                  {(['bride', 'groom'] as const).map((role, i) => (
+                    <div key={role}>
+                      {!!i && <i>&amp;</i>}
+                      <img alt="" src={picture ? media(picture) : src + role + '.webp'} />
+                      <h2>{f[role]}</h2>
+                      {(i ? f.groomParents : f.brideParents) && (
+                        <p>
+                          {i ? 'Putra' : 'Putri'} dari {i ? f.groomParents : f.brideParents}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : s === 'rsvp' && !palace ? (
+                <div className="letter-response">
+                  <h2 className="letter-script">Confirm Your Attendance</h2>
+                  <p>Mohon konfirmasi kehadiran Anda dengan mengetuk segel.</p>
+                  <button type="button" aria-label="Buka RSVP" onClick={() => response.current?.showModal()}>
+                    <img src={src + 'rsvp.webp'} alt="RSVP" />
+                  </button>
+                  <dialog className="rose-response" ref={response} aria-label="Konfirmasi kehadiran">
+                    <button type="button" aria-label="Tutup RSVP" onClick={() => response.current?.close()}>
+                      <X />
+                    </button>
+                    {content(s)}
+                  </dialog>
+                </div>
               ) : (
                 content(s)
               )}
             </section>
           ))}
           <section className="letter-thanks">
-            {palace && <div className="iv-art iv-couple" style={portraitStyle} />}
+            {palace && <div className="iv-art palace-closing" style={portraitStyle} />}
             <div>
               <p>Terima kasih atas kehadiran dan doa restu Anda.</p>
               <h2 className="letter-script">
@@ -275,11 +312,11 @@ export function LetterJourney({ invite, sections, content, close, track, reduced
               </button>
             </div>
           </section>
-        </div>
-        {!open && !palace && <Envelope initials={initials} />}
+        </DepthStage>
+
         {closed && (
           <button className="letter-trigger" onClick={start} aria-label="Buka Undangan">
-            {(palace || cover) && <LetterCover palace={palace} image={cover} f={f} />}
+            <LetterCover palace={palace} image={cover} f={f} />
             <span className="letter-invite">
               <small>Kepada Yth.</small>
               <span>{invite.guest || 'Bapak / Ibu / Saudara/i'}</span>
@@ -297,9 +334,35 @@ export function LetterJourney({ invite, sections, content, close, track, reduced
               </button>
             )}
             {open ? (
-              <button aria-label={last ? 'Kembali ke awal' : 'Bagian berikutnya'} onClick={next}>
-                {last ? <ArrowUp /> : <ChevronDown />}
-              </button>
+              <>
+                <button
+                  type="button"
+                  aria-label="Sebelumnya"
+                  disabled={!index}
+                  onClick={() => move(index - 1)}
+                >
+                  <ChevronLeft />
+                </button>
+                <span>
+                  {index + 1} / {pages.length}
+                </span>
+                {!last && pages[index] !== 'rsvp' && (
+                  <button
+                    type="button"
+                    aria-label={auto ? 'Jeda' : 'Putar otomatis'}
+                    onClick={() => setAuto(!auto)}
+                  >
+                    {auto ? <Pause /> : <Play />}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label={last ? 'Kembali ke awal' : 'Berikutnya'}
+                  onClick={() => move(last ? 0 : index + 1)}
+                >
+                  {last ? <RotateCcw /> : <ChevronRight />}
+                </button>
+              </>
             ) : (
               <button onClick={finish}>Lewati</button>
             )}

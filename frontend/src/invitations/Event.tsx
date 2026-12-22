@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { ArrowDown, ArrowUp, MailOpen, Music2, Pause, Play, VolumeX, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MailOpen, Music2, Pause, Play, VolumeX, X } from 'lucide-react';
 import {
   catalog,
   eventRequest,
@@ -13,6 +13,7 @@ import {
   type Theme,
 } from './api';
 import './event.css';
+import { DepthStage, useChapters } from './DepthStage';
 import { Procession } from './Procession';
 import { SkyJourney, SkyCover, hasSkyMotion, skyExample } from './SkyJourney';
 import { FilmCover, hasFilm } from './InvitationFilms';
@@ -175,23 +176,20 @@ export function Experience({
   slug,
   token = '',
   onClose,
-  demo = false,
 }: {
   invite: Invite;
   slug?: string;
   token?: string;
   onClose?: () => void;
-  demo?: boolean;
 }) {
   const { theme: t, fields: f, urls } = invite;
   const design = t.design;
-  const track = f.music ? media(urls[f.music]) : demo ? '/images/undangan/piano.m4a' : undefined;
+  const track = media((f.music && urls[f.music]) || t.soundtrack_url);
   const [opened, setOpened] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [auto, setAuto] = useState(false);
+
   const [music, setMusic] = useState(false);
   const player = useRef<HTMLAudioElement>(null);
-  const scroller = useRef<HTMLDivElement>(null);
+
   const [copied, setCopied] = useState(false);
   const [failedVideo, setFailedVideo] = useState(false);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -210,26 +208,8 @@ export function Experience({
     }),
     'closing',
   ];
+  const { index, auto, setAuto, move } = useChapters(blocks, opened, reduced);
   const current = blocks[index];
-  const move = (n: number) => {
-    const el = scroller.current;
-    if (el) el.scrollTo({ top: n * el.clientHeight, behavior: reduced ? 'instant' : 'smooth' });
-  };
-  useEffect(() => {
-    if (!auto || !opened) return;
-    if (index >= blocks.length - 1 || current === 'rsvp') {
-      setAuto(false);
-      return;
-    }
-    const next = window.setTimeout(
-      () => {
-        const el = scroller.current;
-        if (el) el.scrollTo({ top: (index + 1) * el.clientHeight, behavior: 'smooth' });
-      },
-      current === 'welcome' ? 6500 : 8500,
-    );
-    return () => clearTimeout(next);
-  }, [auto, opened, index, blocks.length, current]);
   function toggleMusic() {
     const a = player.current;
     if (!a) return;
@@ -286,12 +266,15 @@ export function Experience({
             {f.groomParents && <p>Putra dari {f.groomParents}</p>}
           </>
         )}
+        {b === 'countdown' && <Countdown f={f} />}
+        {b === 'akad' && ceremony()}
+        {b === 'attire' && f.dress && <Attire dress={f.dress} />}
         {b === 'events' && (
           <>
-            <Countdown f={f} />
+            {design !== 'seal' && <Countdown f={f} />}
             {ceremony()}
             {f.time2 && design !== 'sky' && ceremony(true)}
-            {f.dress && (design === 'seal' ? <Attire dress={f.dress} /> : <p>Busana · {f.dress}</p>)}
+            {f.dress && design !== 'seal' && <p>Busana · {f.dress}</p>}
           </>
         )}
         {b === 'reception' && ceremony(true)}
@@ -368,9 +351,12 @@ export function Experience({
     return (
       <SkyJourney
         invite={invite}
-        demo={demo}
+        track={track}
         close={onClose}
-        onError={() => setFailedVideo(true)}
+        onError={() => {
+          setFailedVideo(true);
+          setOpened(true);
+        }}
         reduced={reduced}
         sections={blocks.slice(1, -1)}
         content={content}
@@ -387,6 +373,7 @@ export function Experience({
         <audio
           ref={player}
           loop
+          autoPlay={failedVideo}
           src={track}
           preload="none"
           onPlay={() => setMusic(true)}
@@ -402,18 +389,7 @@ export function Experience({
         <Plate theme={t} image={cover} />
       </div>
       <div className="iv-phone">
-        <div
-          className="iv-book"
-          ref={scroller}
-          inert={!opened}
-          tabIndex={0}
-          onWheel={() => setAuto(false)}
-          onTouchStart={() => setAuto(false)}
-          onScroll={(e) => {
-            const el = e.currentTarget;
-            setIndex(Math.round(el.scrollTop / el.clientHeight));
-          }}
-        >
+        <DepthStage pause={() => setAuto(false)} active={opened} index={index} move={move} reduced={reduced}>
           {blocks.map((b, i) => (
             <section key={b} className={'iv-page iv-block-' + b + (index === i ? ' is-here' : '')}>
               {b === 'welcome' ? (
@@ -426,7 +402,7 @@ export function Experience({
               )}
             </section>
           ))}
-        </div>
+        </DepthStage>
         <div className="iv-fall" aria-hidden="true">
           {Array.from({ length: 12 }, (_, i) => (
             <i
@@ -439,7 +415,7 @@ export function Experience({
             />
           ))}
         </div>
-        <div className="iv-door">
+        <div className="iv-door" inert={opened}>
           <Front theme={t} fields={f} cover={cover} />
           <div className="iv-invitee">
             <small>Kepada Yth.</small>
@@ -450,7 +426,6 @@ export function Experience({
               onClick={() => {
                 setOpened(true);
                 if (track) toggleMusic();
-                if (!reduced && ['sky', 'heritage', 'meadow'].includes(design)) setAuto(true);
               }}
             >
               <MailOpen size={15} /> Buka Undangan
@@ -460,11 +435,6 @@ export function Experience({
         {opened && (
           <>
             <Procession design={design} page={current} />
-            <div aria-hidden="true" className="iv-flight">
-              <Plate theme={t} art={design === 'meadow' ? 'picnic' : covers[design]} />
-              <i />
-              <i />
-            </div>
             <nav className="iv-nav" aria-label="Halaman undangan">
               <button
                 aria-label="Sebelumnya"
@@ -474,20 +444,22 @@ export function Experience({
                   move(index - 1);
                 }}
               >
-                <ArrowUp />
+                <ChevronLeft />
               </button>
               <span>
                 {index + 1} / {blocks.length}
               </span>
-              <button
-                aria-label={auto ? 'Jeda' : 'Putar otomatis'}
-                onClick={() => {
-                  if (!auto && index === blocks.length - 1) move(0);
-                  setAuto(!auto);
-                }}
-              >
-                {auto ? <Pause /> : <Play />}
-              </button>
+              {current !== 'rsvp' && (
+                <button
+                  aria-label={auto ? 'Jeda' : 'Putar otomatis'}
+                  onClick={() => {
+                    if (!auto && index === blocks.length - 1) move(0);
+                    setAuto(!auto);
+                  }}
+                >
+                  {auto ? <Pause /> : <Play />}
+                </button>
+              )}
               {track && (
                 <button aria-label={music ? 'Matikan musik' : 'Putar musik'} onClick={toggleMusic}>
                   {music ? <Music2 /> : <VolumeX />}
@@ -501,7 +473,7 @@ export function Experience({
                   move(index + 1);
                 }}
               >
-                <ArrowDown />
+                <ChevronRight />
               </button>
             </nav>
           </>
@@ -553,7 +525,7 @@ export default function InviteEvent({ demo = false }: { demo?: boolean }) {
   }, [demo, slug, token, state]);
   return invite ? (
     <>
-      <Experience demo={demo} invite={invite} slug={demo ? undefined : slug} token={token} />
+      <Experience invite={invite} slug={demo ? undefined : slug} token={token} />
       {demo && (
         <Link className="iv-back" to={themePath(invite.theme)} state={state}>
           ← Kembali ke tema

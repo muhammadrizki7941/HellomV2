@@ -79,6 +79,12 @@ class Invitation
     public static function decorate(array $data): array
     {
         $fields = $data['fields'];
+        // Keep the purchased terms frozen, but resolve the theme's current song on each visit.
+        unset($data['theme']['soundtrack'], $data['theme']['soundtrack_url']);
+        $song = self::table('themes')->where('id', $data['theme']['id'])->value('soundtrack');
+        if ($song) {
+            $data['theme']['soundtrack_url'] = self::mediaUrl($song);
+        }
         $keys = array_filter([$data['theme']['cover'] ?? null, $fields['music'] ?? null, $fields['portrait'] ?? null, ...($fields['photos'] ?? [])]);
         $data['urls'] = [];
         foreach ($keys as $key) {

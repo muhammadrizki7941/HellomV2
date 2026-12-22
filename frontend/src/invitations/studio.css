@@ -159,3 +159,22 @@
     padding: 9px 11px;
   }
 }
+
+.is-desk .is-soundtrack {
+  border: 1px solid #e0d6e8;
+  border-radius: 16px;
+  padding: 16px;
+  background: #faf8fd;
+}
+.is-soundtrack legend {
+  font-size: 16px;
+  padding: 0 6px;
+  font-weight: 700;
+}
+.is-soundtrack audio {
+  width: 100%;
+}
+.is-soundtrack small {
+  color: #635374;
+  font-size: 13px;
+}

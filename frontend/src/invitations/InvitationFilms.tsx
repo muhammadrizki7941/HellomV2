@@ -1,11 +1,9 @@
 import type { CSSProperties } from 'react';
-import { HELLOM_API_BASE } from '@/services/api/client';
 import { media, type Fields, type Theme } from './api';
 import { picnicPose } from './picnicTrack.mjs';
 import './films.css';
 
-export const localFilms = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
-export const hasFilm = (theme: Theme) => localFilms && ['meadow', 'heritage'].includes(theme.design);
+export const hasFilm = (theme: Theme) => ['meadow', 'heritage'].includes(theme.design);
 export function filmPath(design: Theme['design']) {
   const slug =
     design === 'meadow'
@@ -14,8 +12,10 @@ export function filmPath(design: Theme['design']) {
         ? 'puspa-jawi'
         : design === 'palace'
           ? 'pendopo-senja'
-          : 'langit-asmara';
-  return HELLOM_API_BASE + '/public/wedding/' + slug + '/';
+          : design === 'seal'
+            ? 'surat-mawar'
+            : 'langit-asmara';
+  return '/invite-films/v1/' + slug + '/';
 }
 function timeline(rows: [string, number, number, number, number][]) {
   return rows.map(([name, start, cue, enter, leave]) => ({ name, start, cue, enter, leave }));

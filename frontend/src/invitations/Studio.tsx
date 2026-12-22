@@ -29,12 +29,21 @@ const labels: Record<string, string> = {
   paid: 'Pembayaran diterima, undangan sedang disiapkan',
   active: 'Aktif',
 };
-function ThemeForm({ initial, done }: { initial: Theme; done: () => void }) {
+function ThemeForm({
+  initial,
+  tracks,
+  done,
+}: {
+  initial: Theme;
+  tracks: Catalog['tracks'];
+  done: () => void;
+}) {
   const [t, set] = useState({ ...initial, active: Boolean(initial.active) });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [preview, setPreview] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [songs, setSongs] = useState(tracks);
   const list = t.sections.split(',');
   const available = Object.keys(sections) as (keyof typeof sections)[];
   function swap(index: number, delta: number) {
@@ -47,7 +56,13 @@ function ThemeForm({ initial, done }: { initial: Theme; done: () => void }) {
     setBusy(true);
     setError('');
     try {
-      await api(true, 'themes', { ...t, id: t.id || null, cover: t.cover || null, sections: list });
+      await api(true, 'themes', {
+        ...t,
+        id: t.id || null,
+        cover: t.cover || null,
+        soundtrack: t.soundtrack || null,
+        sections: list,
+      });
       done();
     } catch (e) {
       setError(errorText(e));
@@ -55,12 +70,17 @@ function ThemeForm({ initial, done }: { initial: Theme; done: () => void }) {
       setBusy(false);
     }
   }
-  async function add(file: File) {
+  async function add(file: File, type: 'cover' | 'soundtrack' = 'cover') {
     setBusy(true);
     setError('');
     try {
-      const result = await upload(file, 'cover', true, setProgress);
-      set({ ...t, cover: result.key, cover_url: result.url });
+      const result = await upload(file, type, true, setProgress);
+      if (type === 'soundtrack') {
+        setSongs((songs) => [{ key: result.key, name: file.name, url: result.url }, ...songs]);
+        set((current) => ({ ...current, soundtrack: result.key, soundtrack_url: result.url }));
+      } else {
+        set((current) => ({ ...current, cover: result.key, cover_url: result.url }));
+      }
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -171,6 +191,45 @@ function ThemeForm({ initial, done }: { initial: Theme; done: () => void }) {
           )}
         </div>
       </div>
+      <fieldset className="is-soundtrack" disabled={busy}>
+        <legend>Musik tema</legend>
+        <label>
+          Lagu untuk demo dan undangan
+          <select
+            value={t.soundtrack || ''}
+            onChange={(e) => {
+              const song = songs.find((item) => item.key === e.target.value);
+              set({ ...t, soundtrack: song?.key, soundtrack_url: song?.url });
+            }}
+          >
+            <option value="">Tanpa musik tema</option>
+            {songs.map((song) => (
+              <option key={song.key} value={song.key}>
+                {song.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Unggah lagu · MP3, M4A atau OGG, maksimal 12 MB
+          <input
+            type="file"
+            accept=".mp3,.m4a,.ogg"
+            onChange={(e) => {
+              const file = e.currentTarget.files?.[0];
+              e.currentTarget.value = '';
+              if (file) void add(file, 'soundtrack');
+            }}
+          />
+        </label>
+        {!preview && t.soundtrack_url && (
+          <audio controls preload="none" src={media(t.soundtrack_url)} aria-label="Dengarkan lagu tema" />
+        )}
+        <small>
+          Simpan versi untuk menerapkan pilihan ke semua undangan tema ini. Lagu pribadi pasangan tetap
+          diutamakan.
+        </small>
+      </fieldset>
       <h3>Urutan bagian</h3>
       {list.map((k, i) => (
         <div className="is-row" key={k}>
@@ -206,7 +265,7 @@ function ThemeForm({ initial, done }: { initial: Theme; done: () => void }) {
       </label>
       {error && <p role="alert">{error}</p>}
       <div className="is-row">
-        <button type="button" onClick={() => setPreview(true)}>
+        <button type="button" disabled={busy} onClick={() => setPreview(true)}>
           Uji tampilan HP
         </button>
         <button className="is-main" disabled={busy}>
@@ -216,7 +275,6 @@ function ThemeForm({ initial, done }: { initial: Theme; done: () => void }) {
       {preview &&
         createPortal(
           <Experience
-            demo
             invite={{ theme: t, fields: hasSkyMotion(t) ? skyExample : sample, rsvp: true, urls: {} }}
             onClose={() => setPreview(false)}
           />,
@@ -503,6 +561,7 @@ export default function Studio({ admin = false }: { admin?: boolean }) {
             data &&
             (edit ? (
               <ThemeForm
+                tracks={data?.tracks ?? []}
                 initial={edit}
                 done={() => {
                   setEdit(undefined);
