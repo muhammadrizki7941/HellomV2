@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { getSessionUser } from '@/services/api/client';
 import { api, desk, type Order } from '@/invitations/api';
-import { ServiceArtwork } from '@/components/site/ServiceRooms';
+import { ServiceArtwork } from '@/components/site/ServiceArtwork';
 import { BookingList, StampCard, useRentalMember } from './RentalMemberPage';
 import { usePermissions } from '@/hooks/usePermissions';
 import './member.css';

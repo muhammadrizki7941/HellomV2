@@ -16,7 +16,8 @@ import {
 import { usePageMeta } from '@/components/site/PageHero';
 import { getSessionUser, getToken } from '@/services/api/client';
 import type { HellomUser } from '@/services/api/auth';
-import { RentalControllerArt } from '@/components/site/ServiceRooms';
+import ServiceHeading from '@/components/site/ServiceHeading';
+import ServiceObject from '@/components/site/ServiceObject';
 import { COMPANY_INFO, formatCompanyAddress } from '@/lib/companyInfo';
 import {
   adminPost,
@@ -654,7 +655,7 @@ export function RentalPicker({ onBooked }: { onBooked?: (code: string) => void }
               {data.units.map((unit) => (
                 <article key={unit.id}>
                   <div className="ps-art">
-                    {unit.photo ? <img alt={unit.name} src={photo(unit)} /> : <RentalControllerArt />}
+                    {unit.photo ? <img alt={unit.name} src={photo(unit)} /> : <ServiceObject name="pad" />}
                     <span className={unit.available ? 'ps-free' : ''}>
                       {unit.available ? 'Tersedia' : 'Tidak tersedia'}
                     </span>
@@ -755,32 +756,25 @@ export default function RentalPage() {
         <Ticket key={secret || booking} secret={secret} booking={secret ? undefined : booking} />
       ) : (
         <>
-          <header className="ps-hero">
-            <div>
-              <small>
-                <Gamepad2 size={19} /> HELLOMSPACE / GAME ROOM
-              </small>
-              <h1>
-                Rental <em>PS3.</em>
-              </h1>
-              <p>Main bareng di sini atau sewa harian untuk dibawa pulang.</p>
-              <a
-                href={
-                  'https://www.google.com/maps/search/?api=1&query=' +
-                  encodeURIComponent(formatCompanyAddress())
-                }
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MapPin size={16} /> Abung Semuli, Lampung Utara ↗
-              </a>
-              <div>
-                <Link className="pe-entry" to={eventsPath}>
-                  <Trophy size={18} /> Event & turnamen <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </header>
+          <ServiceHeading
+            name="pad"
+            intro="Main PS3 di tempat atau sewa harian untuk dibawa pulang. Pilih waktu untuk melihat konsol yang tersedia."
+          >
+            <Link className="pe-entry" to={eventsPath}>
+              <Trophy size={18} /> Event & turnamen <ArrowRight size={16} />
+            </Link>
+            <a
+              className="ps-map"
+              href={
+                'https://www.google.com/maps/search/?api=1&query=' +
+                encodeURIComponent(formatCompanyAddress())
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MapPin size={16} /> Abung Semuli, Lampung Utara ↗
+            </a>
+          </ServiceHeading>
           {last && (
             <Link className="ps-last" to={'#pesanan=' + last}>
               Lihat pesanan terakhir →

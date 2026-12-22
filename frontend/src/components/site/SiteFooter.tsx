@@ -17,7 +17,7 @@ export default function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <SpaceLogo />
-            <p className="mt-4 text-sm text-[#A1A1A6]">Partner kreatif untuk bisnismu.</p>
+            <p className="mt-4 text-sm text-[#A1A1A6]">Satu Ruang Untuk Semua Kebutuhanmu</p>
             {address ? <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#A1A1A6]">{address}</p> : null}
           </div>
           <nav aria-label="Navigasi footer">

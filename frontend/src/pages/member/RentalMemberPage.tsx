@@ -11,7 +11,7 @@ import {
   Ticket,
   Timer,
 } from 'lucide-react';
-import { ServiceArtwork } from '@/components/site/ServiceRooms';
+import { ServiceArtwork } from '@/components/site/ServiceArtwork';
 import {
   claimReward,
   memberPath,

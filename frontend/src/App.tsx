@@ -13,19 +13,19 @@ import {
   AplikasiDetailPage,
   AplikasiPage,
   BerandaPage,
+  InviteCatalog,
   KontakPage,
   LayananPage,
   PortofolioPage,
   ProdukPage,
+  RentalPage,
   TentangPage,
   WawasanDetailPage,
   WawasanPage,
+  WccPage,
 } from '@/pages/site';
 const PublicLayout = lazy(() => import('@/layouts/PublicLayout'));
-const WccPage = lazy(() => import('@/pages/site/WccPage'));
-const RentalPage = lazy(() => import('@/pages/site/RentalPage'));
 const RentalMemberPage = lazy(() => import('@/pages/member/RentalMemberPage'));
-const InviteCatalog = lazy(() => import('@/invitations/Catalog'));
 const InviteEvent = lazy(() => import('@/invitations/Event'));
 const InviteStudio = lazy(() => import('@/invitations/Studio'));
 const RentalDesk = lazy(() => import('@/pages/admin/RentalDesk'));

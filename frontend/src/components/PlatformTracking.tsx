@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
+import './platform-privacy.css';
 import { apiRequest, getSessionUser } from '@/services/api/client';
 import { flushQueuedPlatformMetaEvents, marketingConsent, marketingContext, platformPublicPath, setMarketingConsent } from '@/lib/platformMarketing';
 
@@ -69,9 +71,9 @@ export default function PlatformTracking() {
     return () => clearTimeout(timer);
   }, [eligible, location.pathname, location.search, consent, config]);
   if (!eligible || !config?.enabled) return null;
-  if (consent && !preferences) return <button onClick={() => setPreferences(true)} className="fixed bottom-3 left-3 z-40 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-600 shadow">Preferensi privasi</button>;
-  return <aside className="fixed bottom-4 left-4 right-4 z-[100] max-w-lg rounded-2xl border border-zinc-200 bg-white p-5 text-zinc-900 shadow-xl" aria-label="Preferensi analitik">
-    <p className="font-semibold">Bantu kami meningkatkan Hellomspace</p><p className="mt-2 text-sm text-zinc-600">Dengan izin Anda, kami menggunakan analitik dan Meta Pixel untuk mengukur kunjungan serta hasil iklan. Anda tetap dapat menggunakan layanan tanpa mengizinkannya.</p>
-    <div className="mt-4 flex gap-2"><button onClick={() => { setMarketingConsent('granted'); setPreferences(false); }} className="rounded-xl bg-zinc-900 px-4 py-2 text-sm text-white">Izinkan</button><button onClick={() => { setMarketingConsent('denied'); setPreferences(false); }} className="rounded-xl border px-4 py-2 text-sm">Tidak sekarang</button></div>
+  if (consent && !preferences) return <button type="button" onClick={() => setPreferences(true)} className="platform-shield" title="Preferensi privasi" aria-label="Preferensi privasi"><ShieldCheck size={18} aria-hidden/></button>;
+  return <aside className="platform-privacy" aria-label="Preferensi analitik">
+    <p>Izinkan analitik dan Meta Pixel untuk mengukur kunjungan dan iklan? Semua layanan tetap tersedia jika kamu menolak.</p>
+    <div><button type="button" onClick={() => { setMarketingConsent('granted'); setPreferences(false); }}>Izinkan</button><button type="button" onClick={() => { setMarketingConsent('denied'); setPreferences(false); }}>Tidak sekarang</button></div>
   </aside>;
 }

@@ -1,0 +1,89 @@
+.platform-privacy,
+.platform-shield {
+  position: fixed;
+  left: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  border: 1px solid #ffffff29;
+  background: #13171dfc;
+  color: #e7e9ed;
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 16px;
+}
+.platform-privacy {
+  z-index: 100;
+  right: 12px;
+  max-width: 354px;
+  box-shadow: 0 10px 32px #0004;
+  padding: 12px 14px;
+}
+.platform-privacy div {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+.platform-privacy button,
+.platform-shield {
+  cursor: pointer;
+  min-height: 44px;
+}
+.platform-privacy button {
+  flex: 1;
+  font-weight: 600;
+  border-radius: 22px;
+  background: #24272d;
+  color: #f7f8fc;
+  border: 1px solid #ffffff29;
+}
+.platform-privacy button:hover,
+.platform-shield:hover {
+  border-color: #ffc626;
+}
+.platform-shield {
+  z-index: 40;
+  background: #14171cdb;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+  color: #c0c4cc;
+}
+@media (max-width: 999px) {
+  .platform-privacy {
+    margin-inline: auto;
+    max-width: 480px;
+  }
+  body:has(.platform-privacy) .hs-stage {
+    --privacy-space: max(159px, calc(env(safe-area-inset-bottom) + 148px));
+  }
+  body:has(.platform-privacy) .hs-prompt {
+    bottom: 4%;
+  }
+  body:has(.platform-privacy) .hs-stage:not(:has(.hs-list)) {
+    height: max(380px, calc(100svh - var(--privacy-space)));
+  }
+  body:has(.platform-privacy) .hs-stage:has(.hs-list) .hs-intro {
+    height: max(430px, calc(100svh - var(--privacy-space)));
+  }
+}
+@media (max-width: 999px) and (max-height: 685px) {
+  body:has(.platform-privacy) .hs-title h1 {
+    font-size: min(11.9vw, 7.5svh);
+  }
+  body:has(.platform-privacy) .hs-title p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  body:has(.platform-privacy) .hs-world:not(.hs-list) .hs-choice {
+    width: min(41vw, 24svh);
+  }
+  body:has(.platform-privacy) .hs-heading {
+    font-size: 21px;
+  }
+}
+@media (max-width: 400px) {
+  .platform-shield {
+    left: 4px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+}

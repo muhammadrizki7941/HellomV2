@@ -1,0 +1,67 @@
+.space-account.account-single {
+  background: radial-gradient(ellipse at 56% 20%, #1d1a14, transparent 54%), #080b11;
+  color: #f7f8fc;
+}
+.space-account.account-single > main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 18px 32px;
+}
+.space-account.account-single .account-card {
+  width: min(100%, 458px);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 24px;
+  border: 1px solid #ffffff1c;
+  background: linear-gradient(160deg, #17191df2, #0e1117);
+  box-shadow: 0 20px 54px #0003;
+  animation-duration: 240ms;
+}
+.space-account.account-single .account-wide {
+  width: min(100%, 486px);
+}
+.account-single .account-label {
+  color: #ffc626;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+.account-single .account-label::before {
+  height: 1px;
+  box-shadow: none;
+}
+.account-single .account-card :is(.text-zinc-400, .text-slate-400) {
+  color: #b9bec7;
+}
+.account-single .account-card input {
+  background: #0c0f14;
+  border-color: #ffffff27;
+}
+.account-single .account-card input:focus {
+  border-color: #ffc626;
+}
+.account-single .account-card input[aria-invalid='true'] {
+  border-color: #fb7185;
+}
+.account-single .account-card :is(.text-amber-300, .text-emerald-300) {
+  color: #ffc626;
+}
+.account-single .account-card button[type='submit'] {
+  background-color: #ffc626;
+}
+.account-single .account-card button[type='submit']:hover {
+  background-color: #ffda70;
+}
+.account-single .account-card [aria-live] :is(.animate-ping, .animate-pulse) {
+  animation: none;
+}
+@media (max-width: 480px) {
+  .space-account.account-single > main {
+    padding-block: 8px 24px;
+  }
+  .space-account.account-single .account-card {
+    padding: 16px 3px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}

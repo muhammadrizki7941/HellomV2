@@ -1,10 +1,16 @@
+@font-face {
+  font-family: 'Space Jakarta';
+  src: url('/fonts/landing/jakarta.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+.space-home, .space-account {
+  --font-family-body: 'Space Jakarta', 'Inter', system-ui, sans-serif;
+  font-family: var(--font-family-body);
+}
 .space-sky {
   min-height:100svh;
-  background:
-    radial-gradient(1px circle at 23% 25%,#ffffff70,transparent) 0 0/389px 293px,
-    radial-gradient(1.4px circle at 72% 71%,#ffc62670,transparent) 0 0/313px 329px,
-    radial-gradient(ellipse 50% 490px at 0 0,#19334e55,transparent),
-    radial-gradient(ellipse 50% 550px at 100% 18%,#714c991f,transparent),#080b11;
+  background:radial-gradient(ellipse 58% 520px at 50% 0,#ffc62608,transparent),#080b11;
   color:#f7f8fc;
   font-family:var(--font-family-body);
 }
@@ -15,8 +21,8 @@
 }
 .space-logo { display:inline-flex; align-items:center; gap:.38em; font-weight:750; color:#fff; font-size:clamp(22px,2.1vw,40px); letter-spacing:-.035em }
 .space-logo svg { height:1.68em; width:1.25em }
-.space-logo span span { color:#ffc625 }
-.space-sky a:focus-visible,.space-sky button:focus-visible { outline:2px solid #ffc625; outline-offset:4px }
+.space-logo span span { color:#ffc626 }
+.space-sky a:focus-visible,.space-sky button:focus-visible { outline:2px solid #ffc626; outline-offset:4px }
 .space-sky button:not(:disabled) { cursor:pointer }
 .space-sky .space-panel,.space-legal .legal-content {
   background:linear-gradient(135deg,#191e2bfa,#0e111bf7 78%);
@@ -38,7 +44,7 @@
   border-color:#959fc733;
   background-image:linear-gradient(128deg,#3b446329,transparent);
 }
-.space-inner #konten article.border:hover { border-color:#ffc6257a }
+.space-inner #konten article.border:hover { border-color:#ffc6267a }
 .space-inner #konten :is(h1,h2,h3) { text-wrap:balance }
 .space-inner #konten a.rounded-lg { border-radius:50px }
 .space-inner #konten>section:first-child,.space-inner #konten>div:first-child { background:radial-gradient(ellipse 36% 320px at 80% 250px,#ffca2608,transparent) }
@@ -46,6 +52,7 @@
 .space-legal main h1 { font-size:clamp(34px,4vw,64px); line-height:1.08 }
 .space-legal .legal-content h2 { color:#ffce4b; letter-spacing:-.015em }
 .space-art {
+  --hue:#ffc626;
   position:relative;
   isolation:isolate;
   width:min(100%,440px);
@@ -122,7 +129,7 @@
 .space-account nav,.space-account :is(header,footer) a { display:flex; align-items:center; gap:8px }
 .space-account nav { gap:28px }
 .space-account nav a:first-child { color:#d5d8e1 }
-.space-account nav a:nth-child(2) { border:1px solid #ffc62566; border-radius:99px; padding:10px 18px; color:#ffcd44 }
+.space-account nav a:nth-child(2) { border:1px solid #ffc62666; border-radius:99px; padding:10px 18px; color:#ffcd44 }
 .space-account>main {
   flex:1;
   display:grid;
@@ -141,17 +148,17 @@
   margin-block:clamp(10px,6vh,80px) auto;
 }
 .space-account aside p { font-size:clamp(36px,4.1vw,66px); line-height:1.07; letter-spacing:-.045em; font-weight:700; margin-top:18px }
-.space-account aside p span,.account-label { color:#ffc625 }
+.space-account aside p span,.account-label { color:#ffc626 }
 .space-account .space-art { width:min(100%,46vh,420px) }
 .account-card { padding:clamp(24px,3vw,40px); color-scheme:dark; min-width:0; width:100%; max-width:480px; margin:auto }
 .account-wide { max-width:500px }
 .account-label { display:flex; align-items:center; gap:11px; margin-bottom:14px; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase }
-.account-label::before { content:''; height:2px; width:26px; background:currentColor; box-shadow:0 0 12px #ffc62588 }
+.account-label::before { content:''; height:2px; width:26px; background:currentColor; box-shadow:0 0 12px #ffc62688 }
 .account-card h1 { font-size:clamp(26px,2.45vw,36px); line-height:1.12 }
 .account-card input { border-color:#343d51; background:#0a0e17 }
-.account-card input:focus { border-color:#ffc625 }
+.account-card input:focus { border-color:#ffc626 }
 .account-card input[aria-invalid=true] { border-color:#fb7185 }
-.account-card button[type=submit] { background:#ffc625; border-radius:99px; color:#080b11 }
+.account-card button[type=submit] { background:#ffc626; border-radius:99px; color:#080b11 }
 .account-card button[type=submit]:hover { background:#ffda67 }
 .account-card a:hover,.space-account nav a:hover { color:white }
 .space-account footer { color:#aeb6c9; font-size:12px; flex-wrap:wrap }

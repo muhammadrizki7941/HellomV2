@@ -4,10 +4,11 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import useBrand from '@/hooks/useBrand';
 import SpaceLogo from './SpaceLogo';
 import SpaceEmblem from './SpaceEmblem';
+import './account-frame.css';
 
 const frames = {
-  login: ['Masuk akun', 'Satu akun.', 'Semua ruangmu.'],
-  register: ['Pendaftaran akun', 'Buka ruang', 'untuk usahamu.'],
+  login: ['Masuk akun'],
+  register: ['Pendaftaran akun'],
   staff: ['Kasir dan staf', 'Satu tim.', 'Satu ruang kerja.'],
   recovery: ['Pemulihan akun', 'Kembali ke', 'ruangmu.'],
   account: ['Akun Hellomspace', 'Terhubung di', 'Hellomspace.'],
@@ -19,7 +20,7 @@ export default function AccountFrame({ variant = 'account', children, aside, wid
   const { brand } = useBrand();
   const [label, title, highlight] = frames[variant];
   return (
-    <div className="space-sky space-account">
+    <div className={title ? 'space-sky space-account' : 'space-sky space-account account-single'}>
       <header>
         <Link to="/" aria-label="Hellomspace — beranda"><SpaceLogo /></Link>
         <nav>
@@ -28,10 +29,12 @@ export default function AccountFrame({ variant = 'account', children, aside, wid
         </nav>
       </header>
       <main>
-        <aside aria-hidden>
-          <SpaceEmblem name={variant} />
-          <p>{title}<br /><span>{highlight}</span></p>
-        </aside>
+        {title && (
+          <aside aria-hidden>
+            <SpaceEmblem name={variant} />
+            <p>{title}<br /><span>{highlight}</span></p>
+          </aside>
+        )}
         <section className={'space-panel account-card' + (wide ? ' account-wide' : '')} aria-label={label}>
           <div className="account-label">{label}</div>
           {children}

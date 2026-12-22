@@ -1,9 +1,10 @@
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Eye, EyeOff, Flower2, Play, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Eye, EyeOff, Play, SlidersHorizontal } from 'lucide-react';
 import { ApiError, getSessionEventName, getSessionUser, getToken, setSession } from '@/services/api/client';
 import { login, register, type HellomUser } from '@/services/api/auth';
 import { usePageMeta } from '@/components/site/PageHero';
+import ServiceHeading from '@/components/site/ServiceHeading';
 import { api, catalog, desk, errorText, price, sample, styles, themePath, type Theme } from './api';
 import { Front } from './Event';
 import './catalog.css';
@@ -306,16 +307,10 @@ export default function InviteCatalog() {
     <div className="ic">
       {!slug ? (
         <>
-          <div className="ic-heading">
-            <div>
-              <small>
-                <Flower2 size={17} /> HELLOMSPACE &nbsp; / &nbsp; UNDANGAN DIGITAL
-              </small>
-              <h1>
-                Undangan <em>pernikahan.</em>
-              </h1>
-              <p>Pilih tema, coba nama kalian, lalu buat sendiri atau minta bantuan kami.</p>
-            </div>
+          <ServiceHeading
+            name="letter"
+            intro="Pilih tema pernikahan, coba nama kalian, lalu buat undangan sendiri atau minta bantuan kami."
+          >
             <Link
               className="ic-account"
               to={getToken() ? desk() : '/login'}
@@ -325,7 +320,7 @@ export default function InviteCatalog() {
             >
               Undangan saya <ArrowUpRight size={18} />
             </Link>
-          </div>
+          </ServiceHeading>
           <div className="ic-tools">
             <div>
               {['Semua', 'Adat Jawa', 'Ilustrasi', 'Klasik'].map((x) => (

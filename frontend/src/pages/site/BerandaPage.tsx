@@ -15,11 +15,14 @@ export default function BerandaPage() {
   const { apps } = useFlagshipApps();
   const about = content.about;
   const demoVisible = Boolean(about?.demo_video_enabled && about.demo_video_url);
-  usePageMeta('Satu ruang. Banyak kemungkinan.', 'Jelajahi aplikasi, website, wedding content, undangan digital dan rental PS3 di Hellomspace, Abung Semuli, Lampung Utara.', '/');
+  usePageMeta('Hellom Space — Satu Ruang Untuk Semua Kebutuhanmu', 'Jelajahi aplikasi, website, wedding content, undangan digital dan rental PS3 di Hellomspace, Abung Semuli, Lampung Utara.', '/');
   return (
     <div className="hellom-home">
       <ServiceRooms />
-      <div className="home-container"><PublicBannerSlot position="hero" /></div>
+      <div className="home-container space-y-4">
+        <PublicBannerSlot position="header" compact />
+        <PublicBannerSlot position="hero" />
+      </div>
       <section className="home-container home-apps">
         <h2>Temukan aplikasi untuk <em>kebutuhanmu</em></h2>
         {demoVisible && <a href="#video-demo" className="home-demo-link"><Play size={17} /> Tonton demo</a>}

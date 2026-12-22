@@ -35,7 +35,7 @@
 @media(prefers-reduced-motion:reduce){.home-button{transition:none}.home-button:hover{transform:none}}
 
 .space-home:not(.space-inner) { background:#080b11; color:#f6f7fa }
-.space-home>div[aria-hidden] { display:none }
+.space-home #konten { min-height:100svh }
 .home-apps { padding-block:6rem 2rem }
 .home-apps h2 em { font-style:normal; color:#ffc625 }
 .home-demo-link { margin:0 auto 24px; width:fit-content }

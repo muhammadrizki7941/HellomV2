@@ -1,7 +1,7 @@
-.ps-hero a.pe-entry,
+.ps-page a.pe-entry,
 .pe-action,
 .pe-existing a.pe-action {
-  background: #ffca28;
+  background: #ffc626;
   color: #181420;
   display: inline-flex;
   align-items: center;
@@ -13,6 +13,9 @@
   font-size: 14px;
   cursor: pointer;
   margin: 15px 0 0;
+}
+.ps-page a.pe-entry {
+  margin: 0;
 }
 .pe-events {
   overflow-wrap: anywhere;
@@ -87,7 +90,7 @@
   text-align: center;
 }
 .pe-card:hover {
-  border-color: #ffca28;
+  border-color: #ffc626;
 }
 .pe-card > div:last-child {
   padding: 18px 22px 24px;
@@ -100,7 +103,7 @@
 .pe-cover {
   aspect-ratio: 16/9;
   background:
-    linear-gradient(130deg, #161333d9, #6037b64a),
+    linear-gradient(130deg, #080b11e6, #17181877),
     url(/images/rooms/lounge.webp) center / cover;
   position: relative;
   display: grid;
@@ -119,7 +122,7 @@
   position: absolute;
   left: 16px;
   bottom: 15px;
-  background: #ffce38;
+  background: #ffc626;
   color: #14121b;
   padding: 6px 14px;
   border-radius: 30px;
@@ -202,8 +205,5 @@
 @media (max-width: 740px) {
   .pe-detail {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .ps-hero a.pe-entry {
-    margin: 12px 0 15px;
   }
 }

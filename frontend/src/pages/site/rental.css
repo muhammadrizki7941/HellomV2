@@ -2,10 +2,10 @@
 .ps-picker,
 .ps-checkout,
 .ps-ticket {
-  --gold: #ffca28;
+  --gold: #ffc626;
   --edge: #ffffff20;
   --dim: #b6bdca;
-  color: #f7f9ff;
+  color: #f7f8fc;
   color-scheme: dark;
   font-size: 15px;
 }
@@ -48,40 +48,6 @@
 .ps-club a {
   font-weight: 650;
 }
-.ps-hero {
-  isolation: isolate;
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: clamp(305px, 30vw, 418px);
-  overflow: hidden;
-  border-radius: 32px;
-  background: #10121b;
-  box-shadow: 0 28px 60px #0004;
-}
-.ps-hero:before,
-.ps-hero:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.ps-hero:before {
-  background: url(/images/rooms/lounge.webp) 100% 42% / 78% auto no-repeat;
-}
-.ps-hero:after {
-  background:
-    linear-gradient(90deg, #0e111b 6%, #0e111bf7 26%, #0e111b90 48%, transparent 69%),
-    linear-gradient(transparent 74%, #0e111bb3);
-  box-shadow: inset 0 0 0 1px #ffffff14;
-  border-radius: inherit;
-}
-.ps-hero > div {
-  padding: 36px 5% 52px;
-  width: 57%;
-}
-.ps-hero small,
-.ps-hero a,
 .ps-line button,
 .ps-tabs button,
 .ps-main,
@@ -93,52 +59,31 @@
   gap: 10px;
   align-items: center;
 }
-.ps-hero small,
 .ps-ticket small {
   font-weight: 750;
   color: var(--gold);
   letter-spacing: 0.18em;
   font-size: 11px;
 }
-.ps-hero h1 {
-  font-size: clamp(54px, 6.4vw, 102px);
-  font-weight: 750;
-  letter-spacing: -0.065em;
-  line-height: 1.07;
-  margin: 16px 0;
-}
-.ps-hero em {
-  color: var(--gold);
-  font-style: normal;
-}
-.ps-hero p {
-  max-width: 350px;
-  font-size: clamp(16px, 1.2vw, 20px);
+.ps-page a.ps-map {
   color: #d6d8e0;
-  line-height: 1.5;
-}
-.ps-hero a {
   display: inline-flex;
-  font-size: 13px;
-  color: #eceff5;
-  margin-top: 23px;
+  align-items: center;
   gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
 }
-.ps-hero a svg {
+.ps-map svg, .ps-page a.ps-map:hover {
   color: var(--gold);
 }
 .ps-last {
   display: block;
-  padding: 22px 0 48px;
-}
-.ps-page > .ps-picker {
-  position: relative;
-  margin-top: -28px;
+  padding: 0 0 18px;
 }
 .ps-controls {
   padding: 18px 28px 20px;
-  margin: 0 3%;
-  background: linear-gradient(120deg, #1f2431, #141722 78%);
+  margin: 0;
+  background: #13161d;
   border-radius: 24px;
   border: 1px solid var(--edge);
   box-shadow: 0 16px 45px #0004;
@@ -307,13 +252,7 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse at 50% 88%, #eeb63850, transparent 70%), linear-gradient(135deg, #2b2830, #141824);
-}
-.ps-grid article:nth-child(3n + 2) .ps-art {
-  background: radial-gradient(ellipse at 50% 80%, #995aff69, transparent 70%), #211e36;
-}
-.ps-grid article:nth-child(3n + 3) .ps-art {
-  background: radial-gradient(ellipse at 50% 80%, #14cbe552, transparent 70%), #142731;
+    radial-gradient(ellipse at 50% 88%, #ffc62624, transparent 70%), #12151b;
 }
 .ps-art svg {
   position: absolute;
@@ -501,52 +440,13 @@ html:has(.ps-checkout[open]) {
     gap: 12px;
   }
   .ps-controls {
-    margin: 0 2%;
     padding: 16px;
-  }
-  .ps-hero:before {
-    background-size: auto 100%;
-    background-position: 125% 50%;
   }
 }
 @media (max-width: 680px) {
   .ps-page {
-    padding-top: 82px;
+    padding-top: 96px;
     width: 92%;
-  }
-  .ps-hero {
-    min-height: 340px;
-    align-items: end;
-    border-radius: 22px;
-  }
-  .ps-hero:before {
-    background-size: cover;
-    background-position: 69% 0;
-    inset: 0 0 32%;
-  }
-  .ps-hero:after {
-    background: linear-gradient(transparent 18%, #0e111b80 40%, #0e111b 65%);
-  }
-  .ps-hero > div {
-    width: 100%;
-    padding: 148px 18px 22px;
-  }
-  .ps-hero small {
-    font-size: 9px;
-  }
-  .ps-hero h1 {
-    font-size: 44px;
-    margin: 6px 0;
-  }
-  .ps-hero p {
-    font-size: 14px;
-  }
-  .ps-hero a {
-    margin-top: 10px;
-    font-size: 12px;
-  }
-  .ps-page > .ps-picker {
-    margin-top: 10px;
   }
   .ps-controls {
     margin: 0;

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="hsMetal" x1=".25" y1="0" x2=".68" y2="1">
+<stop stop-color="#959da6"/><stop offset=".09" stop-color="#535962"/><stop offset=".3" stop-color="#3b414b"/><stop offset=".67" stop-color="#1d212a"/><stop offset="1" stop-color="#090b0e"/>
+</linearGradient>
+<linearGradient id="hsSteel" x1="0" y1="0" x2=".08" y2="1"><stop stop-color="#e8ecf1"/><stop offset=".16" stop-color="#7e8694"/><stop offset=".54" stop-color="#1b2029"/><stop offset=".82" stop-color="#06080c"/><stop offset="1" stop-color="#c28f29"/></linearGradient>
+<linearGradient id="hsGold" x1="0" y1="0" x2=".87" y2="1">
+<stop stop-color="#ffefac"/><stop offset=".21" stop-color="#ffc626"/><stop offset=".5" stop-color="#bb7000"/><stop offset=".7" stop-color="#ffcd37"/><stop offset=".93" stop-color="#f5b728"/><stop offset="1" stop-color="#70420e"/>
+</linearGradient>
+<linearGradient id="hsChar" x1="0" y1="0" x2=".9" y2=".15"><stop stop-color="#31353a"/><stop offset=".44" stop-color="#171a21"/><stop offset=".87" stop-color="#0d1016"/><stop offset="1" stop-color="#3d4147"/></linearGradient>
+<radialGradient id="hsGlass" cx=".38" cy=".26" r=".73"><stop stop-color="#cbd4df"/><stop offset=".1" stop-color="#5f6475"/><stop offset=".29" stop-color="#141821"/><stop offset=".58" stop-color="#020406"/><stop offset=".86" stop-color="#28221a"/><stop offset="1" stop-color="#ac7119"/></radialGradient>
+<symbol id="hs-tech" viewBox="0 0 180 143">
+<path d="M52 19Q53 10 62 12L160 25Q166 26 164 34L151 106L38 91Z" fill="url(#hsSteel)" stroke="#d6d1c594" stroke-width="1.5"/>
+<path d="M52 22Q53 14 60 15L158 28Q163 29 161 36L148 105L38 91Z" fill="#101318"/>
+<path d="M56 21L157 34L145 98L44 86Z" fill="url(#hsChar)"/>
+<path d="M45 80C98 69 90 38 155 42C105 46 115 76 45 86Z" fill="url(#hsGold)"/>
+<path d="M48 68C94 62 90 32 156 39M59 88C109 81 112 50 153 49M72 89C112 84 125 55 152 57" stroke="#ecbb4c" stroke-width="1" fill="none" opacity=".65"/>
+<path d="M38 90L151 104L110 124Q104 127 92 125L6 110Q3 109 7 106Z" fill="#16171d" stroke="url(#hsGold)" stroke-width="1.4"/>
+<path d="M39 89L150 103L105 121L4 105Z" fill="url(#hsMetal)" stroke="#b0b6be"/>
+<path d="M43 92L137 104L115 112L23 100Z" fill="#10131a" stroke="#414651"/>
+<path d="M38 96L127 108M49 93L33 101M60 94L43 102M70 96L53 104M81 97L64 105M91 98L74 107M102 100L85 108M112 101L95 109M123 102L106 110" stroke="#656975" stroke-width="1.6"/>
+<path d="M60 107L86 111L74 115L49 111Z" fill="#2a3038" stroke="#787e87" stroke-width=".7"/>
+</symbol>
+<symbol id="hs-film" viewBox="0 0 180 143">
+<g transform="rotate(-8 89 65)">
+<rect x="34" y="28" width="34" height="15" rx="4" fill="url(#hsSteel)"/><path d="M70 41L81 22L117 21L127 39Z" stroke="#b3b6b8" fill="url(#hsMetal)"/>
+<rect x="83" y="26" width="30" height="6" rx="2" fill="#121317"/>
+<rect x="20" y="38" width="136" height="71" rx="13" fill="url(#hsMetal)" stroke="url(#hsSteel)" stroke-width="2.5"/>
+<rect x="20" y="47" width="136" height="54" rx="9" fill="url(#hsChar)"/>
+<path d="M22 50L155 50" stroke="#bf8c2b" stroke-width="1.5"/>
+<rect x="19" y="40" width="38" height="71" rx="11" fill="url(#hsMetal)" stroke="url(#hsSteel)" stroke-width="2"/>
+<ellipse cx="37" cy="41" rx="11" ry="4" fill="url(#hsGold)"/>
+<rect x="132" y="43" width="14" height="5" rx="2" fill="#ffde81"/>
+<circle cx="94" cy="73" r="39" fill="url(#hsSteel)" stroke="#0c0d10" stroke-width="2"/><circle cx="100" cy="77" r="40" fill="url(#hsMetal)" stroke="#090909"/>
+<circle cx="106" cy="80" r="39" fill="#1a1e22" stroke="url(#hsSteel)" stroke-width="3"/><circle cx="106" cy="80" r="36" fill="none" stroke="#97989a" stroke-dasharray=".7 2.1" stroke-width="3"/>
+<circle cx="106" cy="80" r="32" fill="#131416" stroke="url(#hsGold)" stroke-width="3"/>
+<circle cx="106" cy="80" r="27" fill="url(#hsGlass)" stroke="#545351"/>
+<circle cx="106" cy="80" r="15" fill="#07090d" stroke="#ba96545c" stroke-width="1.4"/>
+<ellipse cx="97" cy="67" rx="7" ry="4" transform="rotate(-35 97 67)" fill="#e6e1cd74"/><circle cx="114" cy="84" r="3" fill="#eab75184"/>
+</g></symbol>
+<symbol id="hs-letter" viewBox="0 0 180 143">
+<g transform="rotate(9 90 70)">
+<path d="M24 51L84 12Q90 9 97 13L156 51V117H24Z" fill="url(#hsMetal)" stroke="url(#hsGold)" stroke-width="2.4"/>
+<path d="M39 80V26H140V85L90 108Z" fill="#e8dfc5" stroke="#fff5d8" stroke-width="2"/>
+<path d="M45 81V32H134V81" stroke="#b18e42" fill="none"/>
+<path d="M91 59C86 54 76 49 78 43C79 37 87 36 91 42C95 36 103 37 104 43C105 49 96 54 91 59" fill="url(#hsGold)"/>
+<path d="M62 65H119M74 70H108" stroke="#b9954b" stroke-width="1.7"/>
+<path d="M24 51L98 90L155 51V120H24Z" fill="url(#hsChar)" stroke="#c5a56a"/>
+<path d="M25 51L92 89L25 118Z" fill="url(#hsMetal)"/>
+<path d="M155 51L90 88L155 118Z" fill="url(#hsMetal)"/>
+<path d="M24 119L89 79L156 119Z" fill="url(#hsChar)" stroke="url(#hsGold)" stroke-width="1.4"/>
+<circle cx="90" cy="85" r="15" fill="url(#hsGold)" stroke="#6e4812" stroke-width="2"/><circle cx="90" cy="85" r="11" fill="none" stroke="#8b570a"/>
+<path d="M91 92C79 91 83 77 90 78C99 78 97 88 91 87Q88 86 89 84" stroke="#8e5300" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+</g></symbol>
+<symbol id="hs-pad" viewBox="0 0 180 143">
+<g transform="rotate(-9 90 74)">
+<path d="M39 39L47 25L69 25L76 37M106 37L114 26L137 27L143 40" fill="url(#hsSteel)"/>
+<path d="M45 36Q17 37 13 103Q15 146 54 104L67 92Q91 99 113 93L134 117Q165 141 165 107Q163 46 141 37Z" fill="#0d0f13" stroke="url(#hsGold)" stroke-width="2"/>
+<path d="M44 32Q21 32 14 90Q9 140 48 103L63 86Q92 94 117 86L139 110Q166 134 164 95Q157 25 130 32Q99 38 44 32Z" fill="url(#hsMetal)" stroke="url(#hsSteel)" stroke-width="2"/>
+<path d="M57 38Q89 45 122 38L112 81Q89 92 66 81Z" fill="#15181d" stroke="#696153"/>
+<rect x="65" y="40" width="50" height="21" rx="4" fill="url(#hsChar)" stroke="#ad8e42"/>
+<g fill="#111318" stroke="url(#hsSteel)" stroke-width="2">
+<circle cx="67" cy="85" r="16"/><circle cx="112" cy="85" r="16"/>
+</g>
+<g fill="url(#hsMetal)" stroke="#b58726" stroke-width="1.4"><circle cx="67" cy="83" r="11"/><circle cx="112" cy="83" r="11"/></g>
+<circle cx="90" cy="68" r="3.8" fill="#ffd256"/><path d="M40 46H50V56H60V66H50V76H40V66H30V56H40Z" fill="#111317" stroke="url(#hsSteel)" stroke-width="1.4"/>
+<g stroke="#111318" stroke-width="2" fill="url(#hsGold)"><circle cx="134" cy="47" r="6"/><circle cx="134" cy="73" r="6"/><circle cx="121" cy="60" r="6"/><circle cx="147" cy="60" r="6"/></g>
+</g></symbol>
+<symbol id="hs-box" viewBox="0 0 180 143">
+<path d="M28 49L86 19L151 40L94 73Z" fill="url(#hsMetal)" stroke="url(#hsSteel)" stroke-width="2"/>
+<path d="M28 49L94 73V127L28 99Z" fill="url(#hsMetal)" stroke="url(#hsSteel)" stroke-width="1.8"/>
+<path d="M94 73L151 40V95L94 127Z" fill="url(#hsChar)" stroke="url(#hsSteel)" stroke-width="1.8"/>
+<path d="M28 65L94 91L151 59" stroke="#07070a" fill="none" stroke-width="2"/>
+<path d="M77 120V67L134 34L111 27L55 59V111Z" fill="url(#hsGold)"/>
+<path d="M55 59L77 67V120L55 111Z" fill="#dfa018"/>
+<path d="M122 110V57L56 34L73 26L138 48V103Z" fill="url(#hsGold)"/>
+<path d="M99 43C69 45 64 22 73 17C90 9 99 43 99 43ZM99 43C100 20 115 7 126 15C136 23 124 40 99 43Z" stroke="url(#hsGold)" fill="#191a1a" stroke-width="6" stroke-linejoin="round"/>
+</symbol>
+</defs>
+</svg>
