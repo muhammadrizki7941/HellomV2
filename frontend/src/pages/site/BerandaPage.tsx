@@ -1,3 +1,6 @@
+import SpaceEmblem from '@/components/site/SpaceEmblem';
+import ServiceRooms from '@/components/site/ServiceRooms';
+import '@/components/site/space-home.css';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Camera, Store, UserRound, Play } from 'lucide-react';
 import { usePageMeta } from '@/components/site/PageHero';
@@ -12,26 +15,19 @@ export default function BerandaPage() {
   const { apps } = useFlagshipApps();
   const about = content.about;
   const demoVisible = Boolean(about?.demo_video_enabled && about.demo_video_url);
-  usePageMeta('Ide besar, mulai dari langkah kecil.', 'Aplikasi dan layanan digital untuk individu, kreator, dan pemilik usaha. Temukan aplikasi yang tepat bersama Hellom Space.', '/');
+  usePageMeta('Satu ruang. Banyak kemungkinan.', 'Jelajahi aplikasi, website, wedding content, undangan digital dan rental PS3 di Hellomspace, Abung Semuli, Lampung Utara.', '/');
   return (
     <div className="hellom-home">
-      <section className="home-hero">
-        <h1>Ide besar,<br /><em>mulai dari langkah kecil.</em></h1>
-        <p>Aplikasi dan layanan digital untuk individu,<br className="hidden sm:block" /> kreator, dan pemilik usaha.</p>
-        <div className="home-actions">
-          <Link to="/aplikasi" className="home-button">Jelajahi Aplikasi <ArrowRight /></Link>
-          {demoVisible && <a href="#video-demo" className="home-demo-link"><Play size={17} /> Tonton demo</a>}
-        </div>
-        <div className="home-illustration"><img src="/images/hellom-home-reference.jpg" width="1024" height="1536" alt="Kreator dengan Landing Page Builder di ponsel dan pemilik usaha dengan Hellom POS di tablet" fetchPriority="high" /></div>
-      </section>
+      <ServiceRooms />
       <div className="home-container"><PublicBannerSlot position="hero" /></div>
       <section className="home-container home-apps">
         <h2>Temukan aplikasi untuk <em>kebutuhanmu</em></h2>
+        {demoVisible && <a href="#video-demo" className="home-demo-link"><Play size={17} /> Tonton demo</a>}
         <div className="home-app-grid">
           {apps.map((app) => { const Icon = app.icon; return (
             <article key={app.key} className="home-app-card">
               <div className="home-app-copy"><h3><Icon />{app.name}</h3><p>{app.summary}</p><Link className="home-outline" to={`/aplikasi/${app.key}`}>Pelajari {app.name}<ArrowRight size={18} /></Link></div>
-              {app.banner ? <img className="home-app-banner" src={app.banner} alt={app.name} loading="lazy" /> : ['pos', 'landing-page-builder'].includes(app.key) ? <div className={`home-product-art ${app.key === 'pos' ? 'is-pos' : 'is-builder'}`} aria-hidden="true"><img src="/images/hellom-home-reference.jpg" alt="" loading="lazy" /></div> : <Icon className="ml-auto h-24 w-24 text-amber-500" aria-hidden />}
+              {app.banner ? <img className="home-app-banner" src={app.banner} alt={app.name} loading="lazy" /> : <div className="home-product-art"><SpaceEmblem name={app.key === 'pos' ? 'staff' : 'Aplikasi'} /></div>}
             </article>
           ); })}
         </div>
@@ -46,7 +42,7 @@ export default function BerandaPage() {
       </section>
       {demoVisible && <section id="video-demo" className="home-container home-demo"><span className="home-eyebrow">LIHAT CARA KERJANYA</span><h2>{about?.demo_video_title || 'Kenalan lebih dekat dengan Hellom'}</h2>{about?.demo_video_description && <p>{about.demo_video_description}</p>}<DemoVideo url={about!.demo_video_url!} title={about?.demo_video_title || 'Video demo Hellom'} /></section>}
       <section className="home-container home-explore"><span className="home-eyebrow">LEBIH BANYAK DI HELLOM SPACE</span><h2>Setiap ide punya ruang untuk tumbuh.</h2><nav aria-label="Jelajahi seluruh halaman">{SITE_PAGES.filter(page => page.path !== '/').map(page => <Link to={page.path} key={page.path}>{page.label}<ArrowRight size={18} /></Link>)}</nav></section>
-      <section className="home-container home-trust"><p>Dipercaya oleh</p><div>{clients.map(client => <span key={client.id}>{client.name}</span>)}</div></section>
+      {clients.length > 0 && <section className="home-container home-trust"><p>Dipercaya oleh</p><div>{clients.map(client => <span key={client.id}>{client.name}</span>)}</div></section>}
       <section className="home-closing"><h2>Siap memulai?</h2><p>Langkah kecil hari ini, kemungkinan besar esok hari.</p><div className="home-actions"><Link to="/aplikasi" className="home-button">Jelajahi Aplikasi <ArrowRight /></Link><Link to="/kontak" className="home-outline">Mulai Proyek <ArrowRight size={18} /></Link></div></section>
     </div>
   );

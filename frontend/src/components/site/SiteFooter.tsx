@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import useBrand from '@/hooks/useBrand';
 import { COMPANY_INFO, formatCompanyAddress } from '@/lib/companyInfo';
 import { SITE_PAGES } from '@/data/siteNav';
-import { BrandMark } from './SiteNavbar';
+import SpaceLogo from './SpaceLogo';
 
 export default function SiteFooter() {
   const { brand } = useBrand();
@@ -16,7 +16,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-[1500px] space-y-10">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
-            <BrandMark />
+            <SpaceLogo />
             <p className="mt-4 text-sm text-[#A1A1A6]">Partner kreatif untuk bisnismu.</p>
             {address ? <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#A1A1A6]">{address}</p> : null}
           </div>

@@ -811,11 +811,11 @@ export default function PublicPage() {
     return () => clearInterval(timer);
   }, [qrCheckout, qrPaid]);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin" /></div>;
+  if (loading) return <div className="space-sky flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin" /></div>;
 
   if (suspended) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+      <div className="space-sky shop-empty flex flex-col items-center justify-center p-6 text-center">
         <XCircle className="mb-4 h-12 w-12 text-zinc-300" />
         <h1 className="text-2xl font-bold mb-2">Toko ini sedang nonaktif</h1>
         <p className="text-zinc-500">Halaman ini sementara tidak bisa dibuka. Sudah pernah membeli? <Link to="/cek-pesanan" className="underline">Cek pesanan kamu</Link>.</p>
@@ -825,7 +825,7 @@ export default function PublicPage() {
 
   if (blocks.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+      <div className="space-sky shop-empty flex flex-col items-center justify-center p-6 text-center">
         <h1 className="text-2xl font-bold mb-2">Halaman belum tersedia</h1>
         <p className="text-zinc-500 mb-2">Toko ini belum menerbitkan halamannya, atau alamatnya salah ketik.</p>
         {loadError && <p className="text-sm text-red-600 mb-6">{loadError}</p>}
@@ -872,18 +872,18 @@ export default function PublicPage() {
       })}
 
       {/* Footer */}
-      <footer className="py-8 px-4 text-center text-sm border-t border-current/10 mt-auto space-y-3">
+      <footer className="space-sky shop-footer py-8 px-4 text-center text-sm mt-auto space-y-3">
         {seller?.verified && (
           <p className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"><BadgeCheck className="h-4 w-4" /> Penjual Terverifikasi</p>
         )}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 opacity-60">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <Link to="/cek-pesanan" className="inline-flex min-h-11 items-center">Cek pesanan</Link>
           <Link to="/kebijakan/refund" className="inline-flex min-h-11 items-center">Kebijakan refund</Link>
           {seller?.slug && (
             <button type="button" onClick={() => setShowReport(true)} className="inline-flex min-h-11 items-center gap-1"><Flag className="h-3.5 w-3.5" /> Laporkan</button>
           )}
         </div>
-        <p className="opacity-50">Powered by Hellom Page Builder</p>
+        <p className="opacity-75">Powered by Hellom Page Builder</p>
       </footer>
       {showReport && seller?.slug && <ReportDialog organizationSlug={seller.slug} pageId={pageId} onClose={() => setShowReport(false)} />}
 

@@ -1,6 +1,5 @@
 // Public site pages: each is its own chunk. The same import thunks are used for
-// React.lazy and for prefetching, so after the first page is idle every other
-// page is already downloaded and the curtain never waits on the network.
+// React.lazy and for prefetching, so other pages are ready after the browser is idle.
 import { lazy } from 'react';
 
 const loaders = {

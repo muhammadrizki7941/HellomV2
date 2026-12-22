@@ -1,3 +1,4 @@
+import SpaceEmblem from '@/components/site/SpaceEmblem';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Crown } from 'lucide-react';
 import { getSessionUser, getToken } from '@/lib/hellomApi';
@@ -123,20 +124,23 @@ export default function AplikasiPage() {
   return (
     <section className="px-5 pb-24 pt-32 md:px-10 md:pt-40 lg:px-16">
       <div className="mx-auto max-w-6xl">
-        <Reveal onMount>
-          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-[#F6B400]">
-            <Crown aria-hidden className="h-4 w-4" /> Aplikasi Unggulan
-          </p>
-          <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h1 className="font-display text-4xl font-medium md:text-6xl">Aplikasi andalan untuk usahamu</h1>
-              <p className="mt-4 max-w-xl text-base leading-7 text-[#A1A1A6]">
-                Kasir untuk semua usaha—warung, cafe, restoran, toko retail, konter HP, sparepart, dan jasa. Dibangun untuk dipakai dari HP maupun laptop.
-              </p>
+        <div className="space-hero-grid">
+          <Reveal onMount>
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-[#F6B400]">
+              <Crown aria-hidden className="h-4 w-4" /> Aplikasi Unggulan
+            </p>
+            <div className="mt-4 flex flex-col gap-6">
+              <div>
+                <h1 className="font-display text-4xl font-medium md:text-6xl">Aplikasi andalan <span className="text-[#ffc625]">untuk usahamu</span></h1>
+                <p className="mt-4 max-w-xl text-base leading-7 text-[#A1A1A6]">
+                  Kasir untuk semua usaha—warung, cafe, restoran, toko retail, konter HP, sparepart, dan jasa. Dibangun untuk dipakai dari HP maupun laptop.
+                </p>
+              </div>
+              <ShareButtons url="/aplikasi" title="Aplikasi unggulan Hellom" text="Kasir untuk semua usaha & Landing Page Builder untuk UMKM" className="md:max-w-md" />
             </div>
-            <ShareButtons url="/aplikasi" title="Aplikasi unggulan Hellom" text="Kasir untuk semua usaha & Landing Page Builder untuk UMKM" className="md:max-w-md" />
-          </div>
-        </Reveal>
+          </Reveal>
+          <SpaceEmblem name="Aplikasi" />
+        </div>
 
         <div className="mt-12 space-y-10 md:mt-16 md:space-y-14">
           {apps.map((app, index) => (

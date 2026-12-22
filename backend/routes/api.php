@@ -15,6 +15,7 @@ Route::get('/health', HealthController::class)->middleware('throttle:60,1')->nam
 
 Route::prefix('v1/hellom')->name('api.v1.hellom.')->group(function () {
     require __DIR__.'/api/public.php';
+    require __DIR__.'/api/invitations.php';
 
     Route::middleware([AuthenticateApiToken::class])->group(function () {
         require __DIR__.'/api/account.php';

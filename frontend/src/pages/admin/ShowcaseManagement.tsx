@@ -1,4 +1,5 @@
 import { useAdminDialog } from '@/components/admin/useAdminDialog';
+import { Link } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 import {
   Plus, X, Save, AlertCircle, Film, Image, ExternalLink,
@@ -215,6 +216,7 @@ export default function ShowcaseManagement() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-zinc-900">Showcase</h1>
+          <Link to="/admin/showcase/wcc" className="my-3 inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-3 font-semibold text-white"><Film size={17} /> Kelola video Wedding Content</Link>
           <p className="text-zinc-500">Manage portfolio videos and trusted client logos displayed on the landing page.</p>
         </div>
       </div>

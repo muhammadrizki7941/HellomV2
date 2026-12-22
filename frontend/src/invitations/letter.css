@@ -1,0 +1,671 @@
+.letter-dark {
+  --paper: #4d2b1c;
+  --art: right;
+}
+.letter-blush {
+  --paper: #f3d9c8;
+  --art: left;
+}
+.letter {
+  isolation: isolate;
+  background: #2d1916;
+}
+.letter-surround,
+.letter-stage,
+.letter-start,
+.letter-thanks,
+.fold > div:before,
+.letter-photo {
+  background: var(--paper) url('/images/undangan/stationery.webp') var(--art) center/301% 100% no-repeat;
+}
+.letter-surround {
+  position: absolute;
+  inset: -8%;
+  filter: blur(54px) brightness(0.42);
+}
+.letter-stage {
+  position: relative;
+  height: 100dvh;
+  width: min(100vw, 61dvh);
+  container-type: inline-size;
+  overflow: clip;
+  box-shadow: 0 0 65px #17050091;
+}
+.letter-scroll,
+.letter-trigger,
+.letter-start video,
+.letter-end-frame,
+.letter-buttons,
+.folds,
+.fold,
+.fold > div,
+.fold > div:before,
+.sunburst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.letter-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+.letter-scroll[inert] {
+  overflow: hidden;
+}
+.letter-start,
+.letter-thanks,
+.letter-photo {
+  position: relative;
+  height: 100%;
+  isolation: isolate;
+  text-align: center;
+}
+.letter-start video,
+.letter-end-frame {
+  object-fit: cover;
+}
+.letter-title {
+  position: absolute;
+  text-align: center;
+  top: 18%;
+  width: 100%;
+  color: #642032;
+  text-shadow: 0 1px 4px #ffeed3;
+  overflow-wrap: anywhere;
+}
+.letter-title small {
+  font: italic 5.5cqw/1.5 Georgia;
+}
+.letter-title time {
+  display: block;
+  font: 3.8cqw/1.4 IvSerif;
+}
+.letter-title strong {
+  display: block;
+  margin: 5cqw auto;
+  font: 400 11cqw/1.65 IvScript;
+}
+.letter-title i {
+  display: block;
+  font: italic 0.62em/1 Georgia;
+}
+.letter-dark .letter-title,
+.letter-cover .letter-title {
+  top: 7%;
+  color: #fff6e6;
+  text-shadow: 0 1px 7px #130808;
+}
+.letter-dark .letter-title small,
+.letter-cover small {
+  font: 3cqw/1.4 IvSerif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.letter-dark .letter-title strong,
+.letter-cover strong:not(.stamp) {
+  margin: 1cqw auto;
+}
+.letter-dark .letter-title i,
+.letter-cover .letter-title i {
+  display: inline;
+  margin: 0 0.42em;
+}
+.letter-start .letter-title {
+  opacity: 0;
+}
+.letter-dark .letter-start .letter-title {
+  top: 36%;
+  padding: 5cqw 12cqw;
+  background: radial-gradient(ellipse, #2d100e99, transparent 70%);
+}
+.letter-dark .letter-start strong {
+  max-width: 68%;
+  line-height: 1.65;
+}
+.letter-dark .letter-start i {
+  display: block;
+}
+.is-open .letter-start .letter-title,
+.letter-blush .is-opening .letter-start .letter-title {
+  animation: letter-arrive 1.15s ease-out both;
+}
+.letter-blush .is-opening .letter-start .letter-title {
+  animation-delay: 3.9s;
+}
+.letter-trigger {
+  border: 0;
+  background: none;
+  color: #ffecd4;
+  cursor: pointer;
+  text-align: center;
+  display: grid;
+  align-items: end;
+  z-index: 3;
+}
+.letter-invite {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.5cqw;
+  padding: 18cqw 7cqw max(9cqw, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #1d0c0bb5);
+  text-shadow: 0 2px 6px #240900;
+  font: 4.5cqw IvSerif;
+  overflow-wrap: anywhere;
+}
+.letter-invite small {
+  font: 3.1cqw SkySans;
+}
+.letter-invite b,
+.letter-buttons button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: #381114a1;
+  border: 1px solid #e9c597b5;
+  color: #ffeed9;
+  cursor: pointer;
+  border-radius: 80px;
+  font: 500 clamp(12px, 3cqw, 16px) SkySans;
+  padding: 11px 18px;
+  margin-top: 3cqw;
+}
+.letter-buttons {
+  display: flex;
+  inset: auto 3% max(15px, env(safe-area-inset-bottom)) auto;
+  flex-direction: column;
+  align-items: end;
+  width: auto;
+  height: auto;
+  z-index: 4;
+}
+.letter-buttons button {
+  margin-top: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  background: #361315e0;
+  padding: 9px;
+  box-shadow: 0 4px 10px #39031833;
+}
+.letter-buttons svg {
+  width: 18px;
+  height: 18px;
+}
+.folds {
+  perspective: 280cqw;
+  isolation: isolate;
+  pointer-events: none;
+  z-index: 2;
+}
+.fold {
+  filter: drop-shadow(0 1cqw 2.5cqw #170005be);
+  transform-origin: var(--hinge);
+}
+.fold > div,
+.fold > div:before {
+  clip-path: var(--triangle);
+  background-color: #510516;
+}
+.fold > div {
+  background: linear-gradient(140deg, #422614, #ebc884 28%, #fff4cb 44%, #784223 58%, #dc9f53);
+}
+.fold > div:before {
+  content: '';
+  background-position: center;
+  transform: translate(var(--seam));
+  filter: brightness(var(--tone, 0.92));
+}
+.fold-west {
+  --triangle: polygon(0 0, 52% 50%, 0 100%);
+  --hinge: left;
+  --seam: -0.45cqw, 0;
+  --turn: rotateY(-125deg);
+}
+.fold-east {
+  --triangle: polygon(100% 0, 48% 50%, 100% 100%);
+  --hinge: right;
+  --seam: 0.45cqw, 0;
+  --turn: rotateY(125deg);
+}
+.fold-south {
+  --triangle: polygon(-2% 101%, 50% 48%, 102% 101%);
+  --hinge: bottom;
+  --seam: 0, 0.75cqw;
+  --turn: rotateX(-117deg);
+  --tone: 0.76;
+}
+.fold-north {
+  --triangle: polygon(-2% -1%, 50% 52%, 102% -1%);
+  --hinge: top;
+  --seam: 0, -0.75cqw;
+  --turn: rotateX(119deg);
+  --tone: 1.15;
+}
+.fold span {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  font: 24cqw Georgia;
+  color: #f4c178;
+  transform: translate(-50%, -50%);
+  opacity: 0.12;
+}
+.fold-south span {
+  top: 73%;
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+.fold-west span {
+  top: 50%;
+  left: 13%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.fold-east span {
+  top: 50%;
+  left: 87%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.stamp {
+  width: 26cqw;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50% 46% 53% 47%;
+  font: 400 5.5cqw IvScript;
+  color: #814025;
+  text-shadow: 0 1px 1px #fff6cb;
+  background: radial-gradient(
+    ellipse at 38% 32%,
+    #ffecc5,
+    #e19870 51%,
+    #ffe3ab 56%,
+    #9f5737 60%,
+    #fac58c 62%,
+    #eed4a0 69%,
+    #a03d17
+  );
+  box-shadow:
+    inset -0.4cqw -0.7cqw 0.7cqw #903322,
+    0 0.7cqw 1.4cqw #15050493;
+  outline: 1px solid #fdd084;
+}
+.fold .stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+.stamp:before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  border: 0.38cqw double #9a502c90;
+  box-shadow: inset 0 0.25cqw 0.4cqw #7b321e70;
+}
+.fold > div:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(65deg, transparent 36%, #efa23e66, #fff4b9bf, #f1ab4270, transparent 60%);
+  transform: translateX(-150%);
+  mix-blend-mode: screen;
+}
+.sunburst {
+  opacity: 0;
+  background: radial-gradient(circle, #fffde3 2%, #ffe5a3 6%, #ffab3aab 14%, #e8791d52 24%, transparent 45%);
+  mix-blend-mode: screen;
+}
+.is-opening .fold > div:after {
+  animation: seal-glint 2.9s ease-in-out both;
+}
+.is-opening .fold span {
+  animation: seal-gold 3s ease-in-out both;
+}
+.is-opening .fold {
+  animation: open-fold 1.55s cubic-bezier(0.52, 0.01, 0.5, 1) 3.35s both;
+}
+.is-opening .fold-north {
+  animation-delay: 2.3s;
+}
+.is-opening .fold-south {
+  animation-delay: 2.95s;
+}
+.is-opening .sunburst {
+  animation: seal-flare 2.55s ease-in-out 2.5s both;
+}
+.letter-blush .is-opening .letter-start {
+  animation: letter-focus 2.4s ease-out 2.9s both;
+}
+@keyframes seal-glint {
+  to {
+    transform: translateX(150%);
+  }
+}
+@keyframes seal-gold {
+  50%,
+  100% {
+    opacity: 0.8;
+    text-shadow: 0 0 12px #e5992a;
+  }
+}
+@keyframes open-fold {
+  to {
+    transform: var(--turn);
+  }
+}
+@keyframes seal-flare {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(6);
+  }
+}
+@keyframes letter-focus {
+  from {
+    filter: brightness(1.6);
+    transform: scale(1.24);
+  }
+}
+@keyframes letter-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5cqw);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.letter-section {
+  position: relative;
+  padding: 12cqw 0;
+  text-align: center;
+  color: var(--dye);
+}
+.letter-section .iv-content {
+  margin: auto;
+  max-height: none;
+  overflow: visible;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  padding: 4cqw 3cqw;
+  background: transparent;
+  line-height: 1.6;
+}
+.letter-section .iv-content h2,
+.letter-script {
+  font: 400 7.4cqw/1.55 IvScript;
+  margin: 3cqw auto;
+  overflow-wrap: anywhere;
+}
+.letter-section .iv-flourish {
+  font: italic 7cqw Georgia;
+}
+.letter .iv-count {
+  margin: 5cqw auto;
+}
+.letter .iv-count span {
+  flex: 1;
+  padding: 1cqw 0 2cqw;
+  border: 1px solid #b18c694f;
+  background: #fff6e6a8;
+  border-radius: 2cqw;
+}
+.letter-mini {
+  background-size: 301% auto;
+  margin: auto;
+  width: 68%;
+  aspect-ratio: 4/5;
+  border-radius: 5cqw;
+  background-position: left 32%;
+}
+.letter-photo {
+  height: 169cqw;
+  background: linear-gradient(transparent 40%, #442619 96%);
+}
+.letter-photo .iv-art {
+  top: 22%;
+  background-size: 301% auto;
+  background-position: left 37%;
+  mask-image: linear-gradient(black 72%, transparent);
+  background-color: #3c2115;
+}
+.letter-dark .letter-section {
+  background: #442619;
+  color: #fdf2df;
+  padding: 12cqw 6cqw;
+}
+.letter-dark .iv-content {
+  width: 96%;
+  color: inherit;
+}
+.letter-mono {
+  font: italic 10cqw IvSerif;
+}
+.letter-dark :is(.page-couple, .page-rsvp, .page-gift, .page-gallery) {
+  margin: 26cqw auto;
+  width: 70%;
+  padding: 9cqw 3cqw;
+  background: #fffaf0;
+  border: 1.4cqw double #9c693c77;
+  border-radius: 13cqw;
+  color: #502713;
+  box-shadow: 0 3cqw 10cqw #1709097a;
+}
+.letter-dark .page-events {
+  background:
+    radial-gradient(ellipse at top, #754e37, transparent 72%),
+    repeating-linear-gradient(42deg, #422516, #422516 6px, #462818 6px, #462818 9px);
+}
+.letter-dark .iv-date {
+  background: #fff9ed;
+  margin: 8cqw auto;
+  padding: 9cqw 3cqw;
+  color: #4f2716;
+  width: 88%;
+  border-radius: 7cqw;
+  outline: 0.32cqw solid #dcb56c;
+  outline-offset: 1.4cqw;
+}
+.letter-dark .iv-date:before {
+  display: block;
+  content: '';
+  background: url('/images/undangan/stationery.webp') right 51%/300% auto;
+  width: 35cqw;
+  height: 17cqw;
+  margin: auto;
+  border-radius: 4cqw;
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 72%);
+}
+.letter-dark .iv-count span {
+  color: #391909;
+  background: #fff9ef;
+}
+.letter-blush .letter-scroll {
+  background: var(--paper);
+}
+.letter-blush .letter-section {
+  background: radial-gradient(ellipse at 60% 20%, #fff1db85, transparent), var(--paper);
+  padding: 17cqw 1cqw 12cqw;
+}
+.letter-blush .letter-section:before {
+  content: '';
+  position: absolute;
+  inset: -3cqw 0 auto;
+  height: 8cqw;
+  background: #f5dfcd;
+  clip-path: polygon(
+    0 28%,
+    10% 10%,
+    20% 29%,
+    29% 18%,
+    50% 33%,
+    72% 5%,
+    80% 39%,
+    94% 8%,
+    100% 26%,
+    100% 100%,
+    0 100%
+  );
+  filter: drop-shadow(0 -1px 3px #55110b33);
+}
+.letter-blush .letter-section:after {
+  position: absolute;
+  content: '';
+  inset: -2cqw auto auto 0;
+  width: 42cqw;
+  height: 36cqw;
+  background: url('/images/undangan/plate2.webp') left top/740% auto;
+  mask-image: radial-gradient(ellipse at left top, #000 24%, transparent 70%);
+  pointer-events: none;
+}
+.letter-blush .letter-section:nth-of-type(even):after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.letter-blush .iv-date {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  position: relative;
+  padding: 6cqw 0;
+}
+.letter-blush .iv-date:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 39%;
+  border-left: 1px dashed #894034;
+}
+.letter-blush .iv-date:after {
+  content: '';
+  width: 3cqw;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 39%;
+  top: 46%;
+  transform: translateX(-50%);
+  background: #84112a;
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 1px 3px #ffb982,
+    1px 2px 2px #55002566;
+}
+.letter-blush .iv-date b {
+  grid-area: 1/1/5;
+  justify-self: start;
+}
+.letter-blush .iv-date :is(h2, p, a) {
+  grid-column: 2;
+}
+.letter-blush .iv-date h2 {
+  font-size: 5.6cqw;
+}
+.letter-blush .page-events .iv-content:after {
+  content: '';
+  display: block;
+  margin: 7cqw auto 0;
+  width: 100%;
+  height: 36cqw;
+  background: url('/images/undangan/plate2.webp') 2% 74%/340% auto;
+  mask-image: radial-gradient(ellipse, #000 53%, transparent 72%);
+}
+.letter-blush .page-events .iv-content {
+  display: flex;
+  flex-direction: column;
+}
+.letter-blush .page-events .iv-content:after {
+  order: 1;
+}
+.letter-attire {
+  order: 2;
+  padding: 6cqw 0 0;
+}
+.letter-attire svg {
+  margin: 4cqw auto;
+  display: block;
+  width: 49cqw;
+  max-height: 31cqw;
+}
+.letter-attire em {
+  font: 5.7cqw IvScript;
+}
+.letter-blush .iv-date .iv-action {
+  margin: 2cqw auto;
+  padding: 10px 15px;
+}
+.letter .iv-content form :is(input, select, textarea) {
+  font-size: 16px;
+}
+.letter-response summary {
+  display: grid;
+  justify-items: center;
+  gap: 5cqw;
+  cursor: pointer;
+}
+.letter-response .stamp {
+  position: relative;
+  background: radial-gradient(ellipse at 40% 40%, #a83843, #53061a 53%, #c45450 56%, #6e1327 62%, #370110);
+  color: #ffd49a;
+  text-shadow: 0 1px #300;
+  font: 5cqw IvSerif;
+}
+.letter-response h2 {
+  display: none;
+}
+.letter-thanks {
+  display: grid;
+  place-items: end center;
+  padding: 10cqw 12cqw;
+  color: white;
+}
+.letter-thanks > div:last-child {
+  position: relative;
+  text-shadow: 0 2px 5px #220413;
+}
+.letter-blush .letter-thanks {
+  place-items: start center;
+  padding-top: 30cqw;
+  color: var(--dye);
+}
+.letter-blush .letter-thanks > div:last-child {
+  text-shadow: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .letter-section > .iv-content,
+    .letter-mini,
+    .letter-photo .iv-art {
+      animation: letter-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter-stage * {
+    animation: none !important;
+  }
+  .is-open .letter-start .letter-title {
+    opacity: 1;
+  }
+}

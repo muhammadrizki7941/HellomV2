@@ -105,23 +105,23 @@ export default function LoginPage() {
   };
 
   return (
-    <LightAuthLayout variant="login" aside={<Link to={registerHref} className="inline-flex min-h-11 items-center gap-1 font-semibold text-zinc-900">Daftar gratis <ArrowRight size={15} /></Link>}>
+    <LightAuthLayout variant="login" aside={<Link to={registerHref} className="inline-flex min-h-11 items-center gap-1 font-semibold text-white">Daftar gratis <ArrowRight size={15} /></Link>}>
       {loading && <HellomLoading mode="overlay" label="Memeriksa akun dan menyiapkan halaman..." />}
       <h1 className="text-3xl font-semibold tracking-tight">Senang bertemu lagi.</h1>
-      <p className="mt-2 text-sm leading-6 text-zinc-500">Masuk dan lanjutkan langkah hebat usahamu.</p>
-      {contextText && <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{contextText}</p>}
+      <p className="mt-2 text-sm leading-6 text-slate-400">Masuk dan lanjutkan langkah hebat usahamu.</p>
+      {contextText && <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-sm text-amber-300">{contextText}</p>}
       <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
         <LightAuthField id="identifier" label="Email, username, atau nomor HP" autoComplete="username" value={identifier} onChange={e => setIdentifier(e.target.value)} required placeholder="Email, username, atau nomor HP" />
         <LightPasswordField id="password" label="Kata sandi" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required placeholder="Masukkan kata sandi" />
-        <div className="flex justify-end"><Link to="/forgot-password" className="inline-flex min-h-11 items-center text-sm font-medium text-amber-800 hover:underline">Lupa kata sandi?</Link></div>
+        <div className="flex justify-end"><Link to="/forgot-password" className="inline-flex min-h-11 items-center text-sm font-medium text-amber-300 hover:underline">Lupa kata sandi?</Link></div>
         {error && <LightAuthAlert>{error}</LightAuthAlert>}
         <button type="submit" disabled={loading} aria-busy={loading} className={lightAuthButton}>
           {loading ? <Loader2 size={18} className="animate-spin" /> : null}{loading ? 'Memproses…' : 'Masuk ke akun'}{!loading && <ArrowRight size={17} />}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-zinc-500">Baru di Hellom? <Link to={registerHref} className="font-semibold text-amber-800 hover:underline">Buat akun gratis</Link></p>
-      <div className="my-6 flex items-center gap-3 text-xs text-zinc-400"><span className="h-px flex-1 bg-zinc-100" />Untuk tim toko<span className="h-px flex-1 bg-zinc-100" /></div>
-      <Link to="/login/kasir" className="flex min-h-12 items-center justify-center rounded-xl border border-zinc-200 px-3 text-sm font-medium text-zinc-600 transition hover:border-amber-300 hover:bg-amber-50">Masuk sebagai kasir atau staf</Link>
+      <p className="mt-6 text-center text-sm text-slate-400">Baru di Hellom? <Link to={registerHref} className="font-semibold text-amber-300 hover:underline">Buat akun gratis</Link></p>
+      <div className="my-6 flex items-center gap-3 text-xs text-zinc-400"><span className="h-px flex-1 bg-white/10" />Untuk tim toko<span className="h-px flex-1 bg-white/10" /></div>
+      <Link to="/login/kasir" className="flex min-h-12 items-center justify-center rounded-xl border border-white/15 px-3 text-sm font-medium text-slate-300 transition hover:border-amber-300 hover:bg-amber-400/10">Masuk sebagai kasir atau staf</Link>
     </LightAuthLayout>
   );
 }

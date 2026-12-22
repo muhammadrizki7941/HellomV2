@@ -82,20 +82,20 @@ export default function RegisterPage() {
   };
 
   return (
-    <AuthShell wide aside={<Link to={loginHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-600 hover:text-zinc-950">Masuk</Link>}>
+    <AuthShell variant="register" wide aside={<Link to={loginHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-300 hover:text-white">Masuk</Link>}>
       {loading && <HellomLoading mode="overlay" label="Membuat akun dan menyiapkan usaha..." />}
-      <h1 className="text-[28px] font-bold leading-tight tracking-tight">Mulai usaha kamu di Hellom</h1>
-      <p className="mt-2 text-sm text-zinc-600">Halaman toko, jualan produk digital, dan POS kasir — dalam satu akun.</p>
+      <h1 className="text-[28px] font-bold leading-tight tracking-tight">Buat akun Hellomspace</h1>
+      <p className="mt-2 text-sm text-slate-300">Halaman toko, jualan produk digital, dan POS kasir — dalam satu akun.</p>
 
       {/* The one special thing: your shop's address, written as you type. */}
-      <div className="mt-6 rounded-2xl border border-zinc-200 bg-amber-50/70 p-4" aria-live="polite">
-        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+      <div className="mt-6 rounded-2xl border border-white/15 bg-amber-400/5 p-4" aria-live="polite">
+        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F6B400] opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#F6B400]" /></span>
           Alamat toko kamu
         </p>
         <p className="mt-2 truncate font-mono text-[15px] sm:text-base">
-          <span className="text-zinc-500">{host}/</span>
-          <span className={handle ? 'text-amber-700' : 'text-zinc-500'}>{handle || 'nama-usaha'}</span>
+          <span className="text-slate-400">{host}/</span>
+          <span className={handle ? 'text-amber-300' : 'text-slate-400'}>{handle || 'nama-usaha'}</span>
           <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] animate-pulse bg-[#F6B400]" aria-hidden="true" />
         </p>
       </div>
@@ -109,7 +109,7 @@ export default function RegisterPage() {
         <PasswordField id="reg-password" label="Kata sandi" autoComplete="new-password" required minLength={8} value={password}
           onChange={(e) => setPassword(e.target.value)} placeholder="Minimal 8 karakter" />
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-live="polite">
-          {passwordChecks.map(check => <span key={check.label} className={check.valid ? 'text-emerald-700' : 'text-zinc-500'}><span aria-hidden="true">{check.valid ? '✓' : '○'}</span> {check.label}{check.valid && <span className="sr-only">, terpenuhi</span>}</span>)}
+          {passwordChecks.map(check => <span key={check.label} className={check.valid ? 'text-emerald-300' : 'text-slate-400'}><span aria-hidden="true">{check.valid ? '✓' : '○'}</span> {check.label}{check.valid && <span className="sr-only">, terpenuhi</span>}</span>)}
         </div>
 
         {error && <AuthAlert>{error}</AuthAlert>}
@@ -118,15 +118,15 @@ export default function RegisterPage() {
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
           {loading ? 'Membuat akun…' : subscribeIntent ? 'Buat akun & lanjut aktivasi' : 'Buat akun gratis'}
         </button>
-        <p className="text-center text-xs leading-relaxed text-zinc-500">
-          Dengan mendaftar, kamu setuju dengan <Link to="/terms" className="text-zinc-600 underline hover:text-zinc-950">Syarat & Ketentuan</Link> Hellom.
+        <p className="text-center text-xs leading-relaxed text-slate-400">
+          Dengan mendaftar, kamu setuju dengan <Link to="/terms" className="text-slate-300 underline hover:text-white">Syarat & Ketentuan</Link> Hellom.
         </p>
       </form>
 
-      <p className="mt-8 text-center text-sm text-zinc-600">
-        Sudah punya akun? <Link to={loginHref} className="font-semibold text-amber-700 hover:underline">Masuk</Link>
-        <span className="mx-2 text-zinc-500">·</span>
-        <Link to="/login/kasir" className="font-semibold text-zinc-600 hover:text-zinc-950">Kasir & staf</Link>
+      <p className="mt-8 text-center text-sm text-slate-300">
+        Sudah punya akun? <Link to={loginHref} className="font-semibold text-amber-300 hover:underline">Masuk</Link>
+        <span className="mx-2 text-slate-400">·</span>
+        <Link to="/login/kasir" className="font-semibold text-slate-300 hover:text-white">Kasir & staf</Link>
       </p>
     </AuthShell>
   );

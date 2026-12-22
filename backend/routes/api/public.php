@@ -25,6 +25,10 @@ use App\Http\Controllers\Api\V1\Hellom\PublicStoreController;
 use App\Http\Controllers\Api\V1\Hellom\PosCheckoutController;
 use App\Http\Controllers\Api\V1\Hellom\ShippingController;
 use App\Http\Controllers\Api\V1\Hellom\ShowcaseController;
+use App\Http\Controllers\Api\V1\Hellom\WccController;
+use App\Http\Controllers\Api\V1\Hellom\RentalController;
+use App\Http\Controllers\Api\V1\Hellom\RentalEventController;
+use App\Http\Controllers\Api\V1\Hellom\RentalAdminController;
 use App\Http\Controllers\Api\V1\Hellom\XenditWebhookController;
 use App\Http\Controllers\Api\V1\Public\GuestProductCheckoutController;
 use App\Http\Controllers\Api\V1\Public\ProductController as PublicProductController;
@@ -102,6 +106,21 @@ Route::post('/public/email/unsubscribe/{user}', [EmailUnsubscribeController::cla
 Route::get('/public/email/unsubscribe/{user}', [EmailUnsubscribeController::class, 'link'])->middleware('throttle:hellom-public-lookup')
     ->name('public.email.unsubscribe.link');
 Route::get('/public/showcase/portfolios', [ShowcaseController::class, 'publicPortfolios'])->name('public.showcase.portfolios');
+Route::prefix('public/rental')->name('rental.')->group(function () {
+    Route::get('events', [RentalEventController::class, 'events'])->name('event.events');
+    Route::get('events/{event}/banner', [RentalEventController::class, 'banner'])->whereNumber('event')->name('event.banner');
+    Route::post('events/{event}/join', [RentalEventController::class, 'joinGuest'])->whereNumber('event')->middleware('throttle:10,1,psjoinGuest')->name('event.joinGuest');
+    Route::post('events/ticket', [RentalEventController::class, 'ticket'])->middleware('throttle:50,1,psticket')->name('event.ticket');
+    Route::post('events/report', [RentalEventController::class, 'reportEvent'])->middleware('throttle:10,1,psreportEvent')->name('event.reportEvent');
+    Route::get('availability', [RentalController::class, 'availability'])->middleware('throttle:100,1,rentalSlots')->name('availability');
+    Route::get('photo/{id}', [RentalAdminController::class, 'photo'])->whereNumber('id')->name('photo');
+    Route::post('book', [RentalController::class, 'create'])->middleware('throttle:8,1,rentalBook')->name('book');
+    Route::post('status', [RentalController::class, 'status'])->middleware('throttle:40,1,rentalStatus')->name('status');
+    Route::post('report', [RentalController::class, 'report'])->middleware('throttle:8,1,rentalReport')->name('report');
+});
+
+Route::get('/public/wcc', [WccController::class, 'gallery'])->name('wcc.gallery');
+Route::get('/public/wcc/{slug}/{kind}', [WccController::class, 'media'])->name('wcc.media');
 Route::get('/public/showcase/clients', [ShowcaseController::class, 'publicClients'])->name('public.showcase.clients');
 Route::get('/public/landing-content', [LandingContentController::class, 'publicContent'])->name('public.landing_content');
 Route::get('/public/insights', [LandingContentController::class, 'publicArticles'])->name('public.insights.index');

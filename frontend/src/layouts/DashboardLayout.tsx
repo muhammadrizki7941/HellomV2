@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet, NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Layout, Calculator, ShoppingCart, User, CreditCard, Menu, X, Lock, Settings, Sparkles, ArrowRight, Grid, Package, PanelLeftClose, PanelLeftOpen, House, Compass, Grid2X2, ReceiptText, CircleUserRound, LifeBuoy } from 'lucide-react';
+import { LayoutDashboard, Layout, Calculator, ShoppingCart, User, CreditCard, Menu, X, Lock, Settings, Sparkles, ArrowRight, Grid, Package, PanelLeftClose, PanelLeftOpen, House, Compass, Gamepad2, ReceiptText, CircleUserRound, LifeBuoy } from 'lucide-react';
 import { ColorSchemeToggle, useDashboardColorScheme } from '@/lib/colorScheme';
 import { cn } from '@/lib/utils';
 import { getAuthMe, getMemberDashboardCards, getPaymentGatewayStatus, getSessionEventName, getSessionUser, getToken, setSession } from '@/lib/hellomApi';
-import { BRAND_LOGO_PATH, BRAND_NAME, getBrandLogo } from '@/lib/branding';
+import { BRAND_NAME, getBrandLogo } from '@/lib/branding';
 import { fetchBrand, BrandSettings } from '@/hooks/useBrand';
 import CheckoutModal from '@/components/CheckoutModal';
 import NotificationBell from '@/components/consumer/NotificationBell';
@@ -70,7 +70,7 @@ export default function DashboardLayout() {
   const [userEmail, setUserEmail] = useState('member@hellom.id');
   const [lockedAppPrompt, setLockedAppPrompt] = useState<DashboardApp | null>(null);
   const [subscriptionApp, setSubscriptionApp] = useState<DashboardApp | null>(null);
-  const [memberWalletEnabled, setMemberWalletEnabled] = useState(false);
+  const [, setMemberWalletEnabled] = useState(false);
   const [activeGatewayLabel, setActiveGatewayLabel] = useState('Xendit');
   const [brand, setBrand] = useState<BrandSettings | null>(null);
   // Shared by the mobile and desktop bells: one socket, one poller.
@@ -95,6 +95,7 @@ export default function DashboardLayout() {
         setApps(mapped);
       }
     } catch {
+      // Keep the fallback menu while the dashboard API is unavailable.
     }
   }, []);
 
@@ -123,6 +124,7 @@ export default function DashboardLayout() {
             setSession(token, me);
           }
         } catch {
+          // Session validity is checked below even if the refresh fails.
         } finally {
           refreshing = false;
         }
@@ -272,7 +274,7 @@ export default function DashboardLayout() {
             )}
           >
             <Settings className="w-5 h-5" />
-            Profile
+            Profil
           </NavLink>
 
           <NavLink 
@@ -301,6 +303,14 @@ export default function DashboardLayout() {
           >
             <Package className="w-5 h-5" />
             Aplikasi Saya
+          </NavLink>
+          <NavLink to="/dashboard/rental" onClick={() => setIsSidebarOpen(false)}
+            className={({ isActive }) => cn('flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium',isActive?'bg-black text-white':'text-zinc-600 hover:bg-zinc-50')}>
+            <Gamepad2 className="w-5 h-5" /> Rental PS
+          </NavLink>
+          <NavLink to="/dashboard/undangan" onClick={() => setIsSidebarOpen(false)}
+            className={({ isActive }) => cn('flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium',isActive?'bg-black text-white':'text-zinc-600 hover:bg-zinc-50')}>
+            <Sparkles className="w-5 h-5" /> Undangan Saya
           </NavLink>
 
           {isOrganizationAdmin && (
@@ -399,8 +409,7 @@ export default function DashboardLayout() {
                 {isDesktopCollapsed ? <PanelLeftOpen className="w-5 h-5" /> : <PanelLeftClose className="w-5 h-5" />}
               </button>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Member Workspace</p>
-                <p className="mt-1 text-sm text-zinc-700">Pantau pembelian, aplikasi aktif, dan notifikasi terbaru dari header atas ini.</p>
+                <Link to="/dashboard" className="text-sm font-semibold text-zinc-800">Ruang Saya</Link>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -416,7 +425,7 @@ export default function DashboardLayout() {
         </div>
       </main>
       {!chromeHidden && <nav aria-label="Navigasi utama" className="fixed inset-x-3 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-30 grid grid-cols-6 gap-1 rounded-2xl border border-amber-300/70 bg-[#F6B400] p-1.5 shadow-[0_8px_28px_rgba(24,18,0,0.28)] lg:hidden">
-        {[{ to: '/dashboard', label: 'Beranda', icon: House }, { to: '/dashboard/products', label: 'Jelajah', icon: Compass }, { to: '/dashboard/my-purchases', label: 'Aplikasi', icon: Grid2X2 }, ...(isOrganizationAdmin ? [{ to: '/dashboard/payments', label: 'Tagihan', icon: ReceiptText }] : []), { to: '/dashboard/support', label: 'Bantuan', icon: LifeBuoy }, { to: '/dashboard/profile', label: 'Profile', icon: CircleUserRound }].map(item => <NavLink key={item.to} to={item.to} end={item.to === '/dashboard'} onClick={() => setIsSidebarOpen(false)} className={({ isActive }) => cn('flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl text-[9px] font-semibold', isActive ? 'bg-zinc-950 text-amber-300 shadow-sm' : 'text-zinc-950/75 hover:bg-amber-300/60 hover:text-zinc-950')}><item.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />{item.label}</NavLink>)}
+        {[{ to: '/dashboard', label: 'Beranda', icon: House }, { to: '/dashboard/products', label: 'Jelajah', icon: Compass }, { to: '/dashboard/rental', label: 'Rental PS', icon: Gamepad2 }, ...(isOrganizationAdmin ? [{ to: '/dashboard/payments', label: 'Tagihan', icon: ReceiptText }] : []), { to: '/dashboard/support', label: 'Bantuan', icon: LifeBuoy }, { to: '/dashboard/profile', label: 'Profil', icon: CircleUserRound }].map(item => <NavLink key={item.to} to={item.to} end={item.to === '/dashboard'} onClick={() => setIsSidebarOpen(false)} className={({ isActive }) => cn('flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl text-[9px] font-semibold', isActive ? 'bg-zinc-950 text-amber-300 shadow-sm' : 'text-zinc-950/75 hover:bg-amber-300/60 hover:text-zinc-950')}><item.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />{item.label}</NavLink>)}
       </nav>}
       <LiveToasts />
 

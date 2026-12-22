@@ -411,7 +411,7 @@ export default function CheckoutModal({
       if (event.target === event.currentTarget) close();
     }}>
       {guest && loading && step === 2 && <HellomLoading mode="overlay" className="!z-[130]" label="Silakan tunggu, pembuatan akun dan persiapan pembayaran sedang diproses…" />}
-      <section role="dialog" aria-modal="true" aria-labelledby="checkout-title" className="relative flex max-h-[100dvh] w-full flex-col overflow-hidden rounded-t-[2rem] bg-white sm:max-h-[92dvh] sm:max-w-5xl sm:rounded-[2rem]">
+      <section role="dialog" aria-modal="true" aria-labelledby="checkout-title" className="space-bill relative flex max-h-[100dvh] w-full flex-col overflow-hidden rounded-t-[2rem] bg-white sm:max-h-[92dvh] sm:max-w-5xl sm:rounded-[2rem]">
         <header className="flex items-start gap-4 border-b border-zinc-100 px-5 py-5 sm:px-8 sm:py-6">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-zinc-950 text-amber-300 shadow-md">
             <AppIcon className="h-6 w-6" />

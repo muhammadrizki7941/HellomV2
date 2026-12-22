@@ -512,6 +512,8 @@ Schedule::command('landing:orders release')->everyTenMinutes()->withoutOverlappi
 Schedule::command('landing:orders sla')->everyThirtyMinutes()->withoutOverlapping();
 Schedule::command('landing:bookings-remind')->hourly()->withoutOverlapping();
 Schedule::command('balance:reconcile')->dailyAt('03:10')->withoutOverlapping();
+Schedule::command('rental:mail')->everyMinute()->withoutOverlapping();
+Schedule::command('invites:reconcile')->everyMinute()->withoutOverlapping();
 // Email history (Pengaturan Email › Riwayat) is kept 90 days.
 Schedule::command('model:prune', ['--model' => [\App\Models\EmailLog::class]])->dailyAt('03:40')->withoutOverlapping();
 

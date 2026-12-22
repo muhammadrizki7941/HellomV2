@@ -10,7 +10,6 @@ import {
 } from '@/components/site/motion';
 import { pathForLegacyHash } from '@/data/siteNav';
 import { prefetchSitePages } from '@/pages/site';
-import '@/components/site/home-light.css';
 
 // Lenis instance shared with the scroll-to-top on navigation.
 type LenisLike = { scrollTo: (target: number, options?: { immediate?: boolean }) => void; destroy: () => void };
@@ -48,14 +47,15 @@ export default function PublicLayout() {
     };
   }, [reduced]);
 
+  const scrollKey = location.pathname.replace(/^\/layanan\/wcc\/karya\/[^/]+$/, '/layanan/wcc');
   useEffect(() => {
     if (lenis) lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [scrollKey]);
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className={`${location.pathname === '/' ? 'home-light ' : ''}relative min-h-screen overflow-x-clip bg-[#050505] text-[#F5F5F2]`}>
+      <div className={`${location.pathname === '/' ? 'space-home ' : 'space-home space-inner space-sky '}relative min-h-screen overflow-x-clip bg-[#050505] text-[#F5F5F2]`}>
         <div aria-hidden className="bg-grain pointer-events-none fixed inset-0 z-0 opacity-[0.035]" />
         <div aria-hidden className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_72%_6%,rgba(246,180,0,.16),transparent_30%),radial-gradient(circle_at_15%_0%,rgba(255,204,71,.06),transparent_24%)]" />
 

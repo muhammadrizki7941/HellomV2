@@ -1,0 +1,400 @@
+.ic {
+  --lilac: #d1aeff;
+  position: relative;
+  width: min(91%, 1500px);
+  margin: auto;
+  padding: clamp(120px, 10vw, 168px) 0 90px;
+  color: #fff;
+}
+.ic:before {
+  content: '';
+  position: absolute;
+  inset: -100px -5% auto 14%;
+  height: 600px;
+  background: radial-gradient(ellipse at 68% 40%, #9561db21, transparent 65%);
+  pointer-events: none;
+}
+.ic-heading,
+.ic-tools,
+.ic-title,
+.ic-price,
+.ic-choose,
+.ic-tools > div,
+.ic-tools label,
+.ic-account,
+.ic-heading small,
+.ic .ic-card span,
+.ic-preview,
+.ic-primary,
+.ic-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ic-heading,
+.ic-tools,
+.ic-price,
+.ic-title,
+.ic-choose {
+  justify-content: space-between;
+}
+.ic-heading {
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.ic-heading small,
+.ic-title small,
+.ic-detail > div > small {
+  color: var(--lilac);
+  font: 650 11px/1.4 system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.ic h1 {
+  font-size: clamp(40px, 5.5vw, 94px);
+  line-height: 1.12;
+  letter-spacing: -0.06em;
+  font-weight: 720;
+  margin: 14px 0;
+}
+.ic h1 em {
+  color: var(--lilac);
+  font:
+    italic 400 1.04em Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.ic-heading p,
+.ic-detail p,
+.ic-purchase small {
+  color: #c2bfd0;
+  line-height: 1.55;
+}
+.ic-tools {
+  margin: 34px 0 23px;
+  flex-wrap: wrap;
+}
+.ic-tools > div {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ic-tools button,
+.ic-tools label,
+.ic-account,
+.ic-choose,
+.ic-options button,
+.ic-primary,
+.ic-preview {
+  padding: 12px 18px;
+  font-size: 14px;
+  border-radius: 99px;
+  background: #ffffff05;
+  color: #e1dbea;
+  border: 1px solid #ffffff25;
+  cursor: pointer;
+}
+.ic-tools button[aria-pressed='true'],
+.ic-tools button:hover,
+.ic-choose:hover,
+.ic-options button[aria-pressed='true'] {
+  color: #efdbff;
+  background: #c598ff21;
+  border-color: #ce99ff88;
+}
+.ic-tools select {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ic-tools option {
+  color: #21172e;
+}
+.ic-account,
+.ic-primary {
+  background: var(--lilac);
+  color: #1b1027;
+  font-weight: 700;
+}
+.ic-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px clamp(15px, 1.6vw, 26px);
+}
+.ic-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.59;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #272331;
+  box-shadow: 0 14px 35px #0003;
+  isolation: isolate;
+}
+.ic-sheet {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s;
+}
+.ic-card:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 65%, #14092080);
+  box-shadow: inset 0 0 0 1px #fff3;
+  border-radius: inherit;
+}
+.ic .ic-card span:not(.iv-title span) {
+  position: absolute;
+  z-index: 2;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #ffffff66;
+  padding: 10px 16px;
+  border-radius: 40px;
+  background: #1d162e99;
+  font: 600 13px system-ui;
+  color: white;
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+.ic-title {
+  margin: 19px 0 7px;
+}
+.ic-title small {
+  font-size: 10px;
+}
+.ic-title h2 {
+  margin-top: 3px;
+  font-family: IvSerif, Georgia, serif;
+  font-size: clamp(21px, 1.7vw, 30px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.ic-title svg {
+  width: 19px;
+  color: var(--lilac);
+  flex-shrink: 0;
+}
+.ic-grid article > p {
+  font-size: 16px;
+  font-weight: 650;
+}
+.ic-grid article p span,
+.ic-features {
+  font-size: 13px;
+  color: #b4acbf;
+  font-weight: 400;
+}
+.ic-features {
+  margin: 5px 0 17px;
+}
+.ic-choose {
+  font-weight: 600;
+}
+.ic-return {
+  color: var(--lilac);
+}
+.ic-detail {
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  gap: 8%;
+  max-width: 980px;
+  align-items: start;
+}
+.ic-detail h1 {
+  font:
+    500 clamp(36px, 4vw, 68px) IvSerif,
+    Georgia;
+  letter-spacing: -0.05em;
+}
+.ic-purchase {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.ic-fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.ic-auth {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid #fff2;
+  padding-top: 18px;
+  margin-top: 3px;
+}
+.ic-auth-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.ic-auth-header strong {
+  font-size: 18px;
+}
+.ic-auth small {
+  font-size: 13px;
+}
+.ic-auth-header + small {
+  margin-top: -7px;
+}
+.ic-auth a,
+.ic-auth button {
+  color: var(--lilac);
+  font-weight: 650;
+  cursor: pointer;
+}
+.ic-auth a:hover,
+.ic-auth-header button:hover {
+  text-decoration: underline;
+}
+.ic-password {
+  display: block;
+  position: relative;
+}
+.ic-purchase .ic-password input {
+  padding-right: 48px;
+}
+.ic-password button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border-radius: 12px;
+}
+.ic-purchase :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--lilac, #ce99ff);
+  outline-offset: 2px;
+}
+.ic-purchase .ic-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.ic-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ic-purchase label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ic-purchase input,
+.ic-purchase textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ffffff25;
+  background: #151523;
+  color: #fff;
+  color-scheme: dark;
+  font: inherit;
+}
+.ic-options button {
+  flex: 1;
+}
+.ic-preview,
+.ic-primary {
+  justify-content: center;
+}
+.ic-price {
+  font-size: 14px;
+}
+.ic-price strong {
+  font-size: 19px;
+}
+.ic [role='alert'] {
+  color: #ff9eab;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ic-card:hover .ic-sheet {
+    transform: scale(1.06);
+  }
+}
+@media (max-width: 1260px) {
+  .ic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  .ic-purchase input,
+  .ic-purchase textarea {
+    font-size: 16px;
+  }
+  .ic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ic-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ic-detail .ic-card {
+    width: min(78%, 320px);
+    margin: auto;
+  }
+  .ic {
+    padding-top: 100px;
+  }
+  .ic-tools {
+    margin: 22px 0 15px;
+  }
+  .ic h1 {
+    font-size: clamp(32px, 9vw, 56px);
+  }
+  .ic-tools button,
+  .ic-tools label,
+  .ic-account,
+  .ic-choose,
+  .ic-options button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .ic-title h2 {
+    font-size: 20px;
+  }
+  .ic-grid {
+    gap: 24px 12px;
+  }
+  .ic-features {
+    font-size: 11px;
+  }
+  .ic .ic-card span:not(.iv-title span) {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+  .ic-heading small {
+    font-size: 9px;
+  }
+  .ic-title {
+    margin: 10px 0 5px;
+  }
+  .ic-title small {
+    letter-spacing: 0.06em;
+    font-size: 9px;
+  }
+  .ic-grid article > p {
+    font-size: 14px;
+  }
+  .ic-grid article p span {
+    font-size: 11px;
+  }
+  .ic-title svg {
+    display: none;
+  }
+  .ic-card {
+    border-radius: 16px;
+  }
+}

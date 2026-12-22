@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\Hellom\InvoiceController;
 use App\Http\Controllers\Api\V1\Hellom\LandingContentController;
 use App\Http\Controllers\Api\V1\Hellom\PromoCampaignController;
 use App\Http\Controllers\Api\V1\Hellom\ShowcaseController;
+use App\Http\Controllers\Api\V1\Hellom\WccController;
 use App\Http\Controllers\Api\V1\Hellom\SuperAdminController;
 use App\Http\Controllers\Api\V1\Hellom\AdminLandingModerationController;
 use App\Http\Controllers\Api\V1\Hellom\AdminSellerFinanceController;
@@ -23,9 +24,42 @@ use App\Http\Controllers\Api\V1\Hellom\AdminShippingController;
 use App\Http\Controllers\Api\V1\Hellom\AdminLandingTemplateController;
 use App\Http\Controllers\Api\V1\Hellom\AdminTeamController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\Hellom\RentalAdminController;
+use App\Http\Controllers\Api\V1\Hellom\RentalEventController;
+use App\Http\Controllers\Api\V1\Hellom\RentalDirectoryController;
+use App\Http\Controllers\Api\V1\Hellom\RentalMemberController;
 
 // ─── AUTH + superAdmin ───
 Route::prefix('admin')->name('admin.')->middleware('superAdmin')->group(function () {
+    Route::prefix('rental')->name('rental.')->controller(RentalAdminController::class)->group(function () {
+        Route::get('events', [RentalEventController::class, 'manage'])->name('event.manage');
+        Route::post('events', [RentalEventController::class, 'saveEvent'])->name('event.saveEvent');
+        Route::get('events/{event}/banner', [RentalEventController::class, 'preview'])->whereNumber('event')->name('event.preview');
+        Route::get('events/{event}/participants', [RentalEventController::class, 'participants'])->whereNumber('event')->name('event.participants');
+        Route::post('entries/{entry}/action', [RentalEventController::class, 'changeEntry'])->whereNumber('entry')->name('event.changeEntry');
+        Route::get('/', 'dashboard')->name('dashboard');
+        Route::get('members', [RentalDirectoryController::class, 'index'])->name('members');
+        Route::get('members/{member}', [RentalDirectoryController::class, 'show'])->whereNumber('member')->name('members.show');
+        Route::post('members/{member}/stamps', [RentalDirectoryController::class, 'grant'])->whereNumber('member')->middleware('throttle:30,1,rentalStamps')->name('members.stamps');
+        Route::post('units', 'unit')->name('unit');
+        Route::post('settings', 'settings')->name('settings');
+        Route::post('qr', 'qr')->middleware('throttle:5,1,rentalQR')->name('qr');
+        Route::post('block', 'block')->name('block');
+        Route::post('walkin', 'walkin')->name('walkin');
+        Route::post('rewards', [RentalMemberController::class, 'save'])->name('rewards');
+        Route::post('grant', [RentalMemberController::class, 'grant'])->middleware('throttle:20,1,rentalGrant')->name('grant');
+        Route::get('{id}/proof', 'proof')->whereNumber('id')->name('proof');
+        Route::post('{id}/action', 'action')->whereNumber('id')->name('action');
+    });
+
+    Route::prefix('showcase/wcc')->name('wcc.')->controller(WccController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'start')->middleware('throttle:60,1')->name('start');
+        Route::post('/{id}/chunk', 'chunk')->whereNumber('id')->name('chunk');
+        Route::put('/{id}', 'update')->whereNumber('id')->name('update');
+        Route::post('/{id}/retry', 'retry')->whereNumber('id')->name('retry');
+        Route::delete('/{id}', 'discard')->whereNumber('id')->name('discard');
+    });
     Route::get('/marketing', [\App\Http\Controllers\Api\V1\Hellom\PlatformMarketingController::class, 'overview'])->name('marketing.overview');
     Route::get('/marketing/settings', [\App\Http\Controllers\Api\V1\Hellom\PlatformMarketingController::class, 'settings'])->name('marketing.settings');
     Route::put('/marketing/settings', [\App\Http\Controllers\Api\V1\Hellom\PlatformMarketingController::class, 'save'])->name('marketing.save');

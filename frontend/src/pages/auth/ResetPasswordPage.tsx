@@ -46,7 +46,7 @@ export default function ResetPasswordPage() {
     return (
       <AuthShell variant="recovery">
         <h1 className="text-2xl font-bold">Link tidak lengkap</h1>
-        <p className="mt-2 text-sm text-zinc-600">Buka lagi tombol di email, atau minta link baru.</p>
+        <p className="mt-2 text-sm text-slate-300">Buka lagi tombol di email, atau minta link baru.</p>
         <Link to="/forgot-password" className={`${authPrimaryButton} mt-6`}>Minta link baru</Link>
       </AuthShell>
     );
@@ -58,7 +58,7 @@ export default function ResetPasswordPage() {
         <div>
           <HellomMascot mood="success" className="!w-24" />
           <h1 className="mt-5 text-2xl font-bold">{setup ? 'Kata sandi kamu tersimpan' : 'Kata sandi baru tersimpan'}</h1>
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-2 text-sm text-slate-300">
             {setup ? 'Kata sandi bawaan dari email sudah tidak berlaku. ' : ''}Demi keamanan, semua perangkat yang tadinya masuk sudah dikeluarkan. Masuk lagi dengan kata sandi baru.
           </p>
           <Link to={next} className={`${authPrimaryButton} mt-6`}>{next === '/login/kasir' ? 'Masuk sebagai kasir' : 'Masuk'}</Link>
@@ -66,8 +66,8 @@ export default function ResetPasswordPage() {
       ) : (
         <>
           <h1 className="text-2xl font-bold">{setup ? 'Buat kata sandi kamu' : 'Buat kata sandi baru'}</h1>
-          <p className="mt-2 text-sm text-zinc-600">
-            Untuk akun <strong className="text-zinc-900">{email}</strong>.
+          <p className="mt-2 text-sm text-slate-300">
+            Untuk akun <strong className="text-white">{email}</strong>.
             {setup && ' Setelah disimpan, kata sandi bawaan dari email tidak berlaku lagi.'}
           </p>
           <form className="mt-6 space-y-4" onSubmit={submit}>
@@ -76,10 +76,10 @@ export default function ResetPasswordPage() {
                 value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Minimal 8 karakter" />
               <div className="mt-2 flex gap-1" aria-hidden="true">
                 {[1, 2, 3].map((i) => (
-                  <span key={i} className={`h-1 flex-1 rounded-full transition-colors ${strength >= i ? (strength === 1 ? 'bg-rose-400' : strength === 2 ? 'bg-[#F6B400]' : 'bg-emerald-400') : 'bg-zinc-100'}`} />
+                  <span key={i} className={`h-1 flex-1 rounded-full transition-colors ${strength >= i ? (strength === 1 ? 'bg-rose-400' : strength === 2 ? 'bg-[#F6B400]' : 'bg-emerald-400') : 'bg-white/10'}`} />
                 ))}
               </div>
-              <p className="mt-1.5 text-xs text-zinc-500">{strength <= 1 ? 'Minimal 8 karakter.' : strength === 2 ? 'Cukup. Tambah angka & huruf agar lebih kuat.' : 'Kuat.'}</p>
+              <p className="mt-1.5 text-xs text-slate-400">{strength <= 1 ? 'Minimal 8 karakter.' : strength === 2 ? 'Cukup. Tambah angka & huruf agar lebih kuat.' : 'Kuat.'}</p>
             </div>
             <PasswordField id="confirm-password" label="Ulangi kata sandi" autoComplete="new-password" required value={confirm}
               onChange={(e) => setConfirm(e.target.value)} error={mismatch ? 'Belum sama dengan kata sandi di atas.' : null} />

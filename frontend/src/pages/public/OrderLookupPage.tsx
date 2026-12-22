@@ -35,7 +35,7 @@ export default function OrderLookupPage() {
 
   return (
     <main className="min-h-[100svh] bg-zinc-50 px-4 py-10 text-zinc-900">
-      <form onSubmit={submit} noValidate className="mx-auto max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-100">
+      <form onSubmit={submit} noValidate className="buyer-lookup mx-auto max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-zinc-100">
         <div>
           <h1 className="text-xl font-bold">Cek pesanan saya</h1>
           <p className="mt-1 text-sm leading-6 text-zinc-500">Kehilangan email pembelian? Masukkan email dan nomor pesanan, kami kirim ulang link aksesnya.</p>

@@ -8,6 +8,14 @@ import { SITE_PAGES } from '@/data/siteNav';
 import { EASE_CURTAIN, EASE_REVEAL } from './motion';
 import PublicBannerSlot from './PublicBannerSlot';
 import './site-navbar.css';
+import SpaceLogo from './SpaceLogo';
+
+const homeLinks = [
+  { path: '/', label: 'Beranda' },
+  { path: '/produk', label: 'Produk Digital' },
+  { path: '/portofolio', label: 'Portofolio' },
+  { path: '/tentang', label: 'Tentang' },
+];
 
 export function BrandMark({ className = 'h-8' }: { className?: string }) {
   const { brand, logoSrc } = useBrand();
@@ -27,6 +35,7 @@ export function BrandMark({ className = 'h-8' }: { className?: string }) {
 export default function SiteNavbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const reduced = useReducedMotion();
   const isAuthenticated = Boolean(getToken() && getSessionUser());
 
@@ -56,12 +65,12 @@ export default function SiteNavbar() {
       >
         <div className="site-navbar-glass">
           <Link to="/" className="site-navbar-brand flex min-h-11 items-center">
-            <BrandMark />
+            <SpaceLogo />
             <span className="sr-only"> — ke Beranda</span>
           </Link>
 
           <nav aria-label="Navigasi utama" className="site-navbar-links hidden items-center xl:flex">
-            {SITE_PAGES.map((page) => (
+            {(isHome ? homeLinks : SITE_PAGES).map((page) => (
               <NavLink
                 key={page.path}
                 to={page.path}
@@ -86,7 +95,7 @@ export default function SiteNavbar() {
               to="/kontak"
               className="site-navbar-contact hidden md:inline-flex"
             >
-              Ngobrol Yuk <ArrowRight className="h-3.5 w-3.5 text-[#F6B400]" />
+              Hubungi Kami <ArrowRight className="h-3.5 w-3.5 text-[#F6B400]" />
             </Link>
             <button
               type="button"
@@ -144,7 +153,7 @@ export default function SiteNavbar() {
                   {isAuthenticated ? 'Dashboard' : 'Masuk'}
                 </Link>
                 <Link to="/kontak" className="flex h-12 flex-1 items-center justify-center rounded-lg bg-[#F6B400] text-sm font-bold text-black">
-                  Ngobrol Yuk
+                  Hubungi Kami
                 </Link>
               </div>
             </nav>

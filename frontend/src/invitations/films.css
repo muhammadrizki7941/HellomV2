@@ -1,0 +1,171 @@
+.sky-stage.film-extra .sky-caption {
+  background: none;
+}
+.film-cover {
+  background-color: #e7d0ac;
+}
+.film-personal {
+  padding: 14cqw 5cqw 35cqw;
+  color: white;
+  background: linear-gradient(#24100391, transparent);
+  text-align: center;
+  font: 8cqw IvScript;
+}
+.film-extra .sky-guest {
+  background: linear-gradient(transparent, #251404bd 55%, #1b1008bd);
+}
+.picnic-slip {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  transform: translate(-50%, -50%) rotate(var(--pa));
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #3b1918;
+}
+.picnic-slip > div {
+  width: 100%;
+  font:
+    500 6.8cqw/1.07 Georgia,
+    serif;
+  display: grid;
+  justify-items: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.picnic-slip b {
+  display: block;
+  font:
+    400 13cqw/1.55 IvScript,
+    cursive;
+  -webkit-text-stroke: 0.02em;
+}
+.picnic-slip small {
+  font: 600 10cqw/1.35 Georgia;
+}
+.picnic-slip.note-0 b {
+  line-height: 1.25;
+}
+.picnic-slip em {
+  display: block;
+  font: italic 13cqw/1.25 Georgia;
+}
+.note-3 b {
+  font-size: 10cqw;
+}
+.note-3 strong {
+  font-size: 7.5cqw;
+  margin: 2cqw auto;
+}
+.note-4 b {
+  font-size: 18cqw;
+}
+.note-4 a {
+  font-size: 9cqw;
+}
+.note-6 b {
+  font-size: 10cqw;
+}
+.note-6 strong {
+  font-size: 12cqw;
+}
+.picnic-slip a,
+.jawi-card a {
+  pointer-events: auto;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+.jawi-card {
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  text-align: center;
+  top: 17%;
+  color: #281517;
+  font:
+    500 3.45cqw/1.23 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  transform: translateY(var(--rise, 0));
+}
+.jawi-card small {
+  display: block;
+  font:
+    600 3.1cqw IvSerif,
+    serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 5cqw;
+}
+.jawi-card b,
+.jawi-card i {
+  font:
+    400 1em/1.15 IvSerif,
+    serif;
+  text-transform: uppercase;
+  display: block;
+  letter-spacing: calc(0.06em + var(--spread, 0em));
+}
+.jawi-card b {
+  clip-path: inset(-20% calc(100% - var(--write, 100%)) -25% -5%);
+}
+.jawi-card b:last-child {
+  clip-path: inset(-20% -5% -25% calc(100% - var(--second, 100%)));
+}
+.jawi-card i {
+  font-size: 0.7em;
+}
+.jawi-card h3 {
+  font:
+    500 5.6cqw/1.15 IvSerif,
+    serif;
+  text-transform: uppercase;
+  color: #591b25;
+  margin: 7cqw 0 2cqw;
+}
+.jawi-card p {
+  margin: 0 auto 3cqw;
+  max-width: 94%;
+}
+.jawi-card em {
+  display: block;
+  font: 400 6cqw/1.6 IvScript;
+  color: #691623;
+  margin: 5cqw 0 2cqw;
+}
+.jawi-3 {
+  top: 22%;
+}
+.jawi-3 strong {
+  display: block;
+  font-size: 6cqw;
+  text-transform: uppercase;
+  margin-bottom: 7cqw;
+}
+.jawi-3 span,
+.jawi-3 a {
+  display: block;
+  font-size: 4.2cqw;
+  margin: 4cqw auto;
+}
+.jawi-4 {
+  top: 26%;
+  width: 56%;
+  left: 22%;
+}
+.jawi-4 em {
+  font-size: 4cqw;
+}
+.jawi-6 {
+  top: 35%;
+  text-shadow:
+    0 1px 5px #fff,
+    0 0 15px #fffe;
+}

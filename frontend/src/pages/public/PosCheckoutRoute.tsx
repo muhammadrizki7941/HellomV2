@@ -7,7 +7,7 @@ export default function PosCheckoutRoute() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   return (
-    <main className="min-h-screen bg-zinc-50">
+    <main className="min-h-screen">
       <CheckoutModal
         isOpen
         onClose={() => navigate('/', { replace: true })}

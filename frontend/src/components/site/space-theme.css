@@ -1,0 +1,195 @@
+.space-sky {
+  min-height:100svh;
+  background:
+    radial-gradient(1px circle at 23% 25%,#ffffff70,transparent) 0 0/389px 293px,
+    radial-gradient(1.4px circle at 72% 71%,#ffc62670,transparent) 0 0/313px 329px,
+    radial-gradient(ellipse 50% 490px at 0 0,#19334e55,transparent),
+    radial-gradient(ellipse 50% 550px at 100% 18%,#714c991f,transparent),#080b11;
+  color:#f7f8fc;
+  font-family:var(--font-family-body);
+}
+.space-sky :is(h1,h2,h3,h4,.font-display) {
+  font-family:inherit;
+  letter-spacing:-.034em;
+  font-weight:700;
+}
+.space-logo { display:inline-flex; align-items:center; gap:.38em; font-weight:750; color:#fff; font-size:clamp(22px,2.1vw,40px); letter-spacing:-.035em }
+.space-logo svg { height:1.68em; width:1.25em }
+.space-logo span span { color:#ffc625 }
+.space-sky a:focus-visible,.space-sky button:focus-visible { outline:2px solid #ffc625; outline-offset:4px }
+.space-sky button:not(:disabled) { cursor:pointer }
+.space-sky .space-panel,.space-legal .legal-content {
+  background:linear-gradient(135deg,#191e2bfa,#0e111bf7 78%);
+  color:#f7f8fc;
+  border:1px solid #ffcf5d55;
+  border-radius:26px;
+  box-shadow:inset 0 1px #fff2,0 0 0 5px #ffffff04,0 20px 60px #0006,0 0 50px #ffba1709;
+}
+.space-hero { position:relative; overflow:hidden }
+.space-hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  align-items:center;
+  gap:4%;
+}
+.space-hero-grid h1 { font-size:clamp(42px,4.4vw,86px); line-height:1.08; overflow-wrap:anywhere }
+.space-hero-grid h1 .font-serif { font-family:inherit; font-style:normal }
+.space-inner #konten :is(article,.rounded-2xl,.rounded-3xl).border {
+  border-color:#959fc733;
+  background-image:linear-gradient(128deg,#3b446329,transparent);
+}
+.space-inner #konten article.border:hover { border-color:#ffc6257a }
+.space-inner #konten :is(h1,h2,h3) { text-wrap:balance }
+.space-inner #konten a.rounded-lg { border-radius:50px }
+.space-inner #konten>section:first-child,.space-inner #konten>div:first-child { background:radial-gradient(ellipse 36% 320px at 80% 250px,#ffca2608,transparent) }
+.space-legal .legal-content { padding:clamp(20px,4vw,52px); line-height:1.85 }
+.space-legal main h1 { font-size:clamp(34px,4vw,64px); line-height:1.08 }
+.space-legal .legal-content h2 { color:#ffce4b; letter-spacing:-.015em }
+.space-art {
+  position:relative;
+  isolation:isolate;
+  width:min(100%,440px);
+  margin-inline:auto;
+  aspect-ratio:1.15;
+  perspective:950px;
+  --tint:color-mix(in srgb,var(--hue) 26%, transparent);
+}
+.space-art::before,.space-art::after {
+  content:'';
+  position:absolute;
+  inset:-10%;
+  background:radial-gradient(closest-side,var(--tint),transparent);
+  z-index:-1;
+}
+.space-art::after {
+  inset:auto 5% -1%;
+  height:13%;
+  background:radial-gradient(closest-side,var(--tint),transparent);
+  border-radius:100%;
+  border-top:1px solid var(--tint);
+  box-shadow:0 -9px 22px #0003;
+}
+.space-stack {
+  position:absolute;
+  inset:20% 24% auto;
+  aspect-ratio:1;
+  transform-style:preserve-3d;
+  transform:rotateX(calc(15deg + var(--pitch,0deg))) rotateY(calc(-26deg + var(--yaw,0deg))) rotateZ(9deg);
+  transition:transform .5s ease-out;
+}
+.space-stack>div {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  border-radius:24%;
+  border:2px solid var(--hue);
+  background:linear-gradient(145deg,#ffffff40,transparent 46%,var(--tint)),#151928c9;
+  box-shadow:inset 0 0 22px var(--tint),0 0 22px var(--tint),-4px 5px 0 #242940,-6px 7px 0 var(--tint);
+}
+.space-stack>div:first-child { transform:translateZ(-4.5rem); opacity:.55 }
+.space-stack>div:nth-child(2) { transform:translateZ(-2.25rem); opacity:.8 }
+.space-stack>div:last-child::after {
+  content:'';
+  position:absolute;
+  inset:5%;
+  border:1px solid #fff3;
+  border-radius:21%;
+}
+.space-stack svg { height:52%; width:52%; color:var(--hue); filter:drop-shadow(0 0 14px var(--tint)) drop-shadow(-2px 4px 1px #080b11) }
+.space-orbit {
+  position:absolute;
+  inset:22% -2%;
+  border-radius:100%;
+  border:1px solid var(--tint);
+  transform:rotate(-23deg);
+}
+.space-art i { position:absolute; width:7%; aspect-ratio:1; background:radial-gradient(circle at 35% 24%,white,var(--hue) 20%,#141526 76%); border-radius:50%; box-shadow:0 0 22px var(--tint) }
+.space-art i:nth-of-type(1) { top:16%; right:10% }
+.space-art i:nth-of-type(2) { top:72%; left:5%; width:10% }
+.space-art i:nth-of-type(3) { top:76%; right:12%; width:4% }
+.space-account { display:flex; flex-direction:column }
+.space-account>header,.space-account>footer {
+  width:min(91.5%,1540px);
+  margin-inline:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-block:clamp(14px,2.5svh,30px);
+  font-size:14px;
+}
+.space-account nav,.space-account :is(header,footer) a { display:flex; align-items:center; gap:8px }
+.space-account nav { gap:28px }
+.space-account nav a:first-child { color:#d5d8e1 }
+.space-account nav a:nth-child(2) { border:1px solid #ffc62566; border-radius:99px; padding:10px 18px; color:#ffcd44 }
+.space-account>main {
+  flex:1;
+  display:grid;
+  align-items:center;
+  width:min(91%,1140px);
+  grid-template-columns:minmax(0,1fr) minmax(420px,500px);
+  gap:6%;
+  margin:auto;
+  padding-block:24px;
+}
+.space-account aside {
+  position:sticky;
+  top:6vh;
+  align-self:start;
+  text-align:center;
+  margin-block:clamp(10px,6vh,80px) auto;
+}
+.space-account aside p { font-size:clamp(36px,4.1vw,66px); line-height:1.07; letter-spacing:-.045em; font-weight:700; margin-top:18px }
+.space-account aside p span,.account-label { color:#ffc625 }
+.space-account .space-art { width:min(100%,46vh,420px) }
+.account-card { padding:clamp(24px,3vw,40px); color-scheme:dark; min-width:0; width:100%; max-width:480px; margin:auto }
+.account-wide { max-width:500px }
+.account-label { display:flex; align-items:center; gap:11px; margin-bottom:14px; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase }
+.account-label::before { content:''; height:2px; width:26px; background:currentColor; box-shadow:0 0 12px #ffc62588 }
+.account-card h1 { font-size:clamp(26px,2.45vw,36px); line-height:1.12 }
+.account-card input { border-color:#343d51; background:#0a0e17 }
+.account-card input:focus { border-color:#ffc625 }
+.account-card input[aria-invalid=true] { border-color:#fb7185 }
+.account-card button[type=submit] { background:#ffc625; border-radius:99px; color:#080b11 }
+.account-card button[type=submit]:hover { background:#ffda67 }
+.account-card a:hover,.space-account nav a:hover { color:white }
+.space-account footer { color:#aeb6c9; font-size:12px; flex-wrap:wrap }
+.space-checkout main { padding-top:clamp(36px,8vh,100px) }
+@media(prefers-reduced-motion:no-preference) {
+  .space-art { animation:space-arrive .7s ease-out }
+  .space-art i { animation:space-float 5s ease-in-out infinite alternate }
+  .space-art i:nth-of-type(2) { animation-delay:-2s }
+  .space-art i:nth-of-type(3) { animation-delay:-4s }
+  .space-account .account-card { animation:space-arrive .45s ease-out }
+}
+@keyframes space-arrive { from { opacity:0; transform:translateY(12px) scale(.97) } }
+@keyframes space-float { to { transform:translateY(-35%) } }
+@media(prefers-reduced-motion:reduce) { .space-stack { transition:none; transform:rotateX(15deg) rotateY(-26deg) rotateZ(9deg) } }
+@media(max-width:900px) {
+  .space-account>main { display:flex; flex-direction:column; justify-content:center; gap:0; padding:6px 0 32px }
+  .space-account aside { position:static; margin:0 auto 12px; width:130px }
+  .space-account aside p { display:none }
+  .space-stack>div:first-child { transform:translateZ(-30px) }
+  .space-stack>div:nth-child(2) { transform:translateZ(-15px) }
+  .space-hero-grid { grid-template-columns:minmax(0,1fr) 29%; gap:3% }
+}
+@media(max-width:700px) {
+  .space-logo { font-size:clamp(17px,5.25vw,23px) }
+  .space-account nav { gap:0; font-size:13px }
+  .space-account nav a:first-child:not(:only-child) { display:none }
+  .space-account nav a:nth-child(2) { padding:8px 12px }
+  .space-hero-grid { display:flex; flex-direction:column-reverse; align-items:start; gap:12px }
+  .space-hero-grid .space-art { width:142px }
+  .space-hero-grid h1 { font-size:clamp(32px,8.5vw,48px) }
+  .space-hero,.space-inner #konten>section:first-child { padding-top:92px; padding-bottom:40px }
+  .account-card { padding:22px 18px }
+  .space-account aside { width:95px }
+}
+
+
+@media(min-width:901px) and (max-height:800px) {
+  .space-account>main { padding-block:8px }
+  .space-account .account-card { padding-block:26px }
+  .space-account>header { padding-block:14px }
+}

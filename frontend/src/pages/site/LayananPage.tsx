@@ -1,3 +1,4 @@
+import { RoomDoors } from '@/components/site/ServiceRooms';
 import { ArrowRight, BriefcaseBusiness, Cpu, Layers3, PenTool, Sparkles, Zap } from 'lucide-react';
 import MagneticLink, { primaryCta } from '@/components/site/MagneticLink';
 import PageHero, { SectionLabel, usePageMeta } from '@/components/site/PageHero';
@@ -29,6 +30,10 @@ export default function LayananPage() {
         lines={['Solusi kreatif untuk', <span key="d">kebutuhan <span className="text-[#F6B400]">digitalmu.</span></span>]}
         intro="Dari identitas brand sampai sistem yang bikin operasional lebih ringan — pilih yang kamu butuhkan, kami kerjakan dengan rapi."
       />
+
+      <section className="service-directory" aria-label="Ruang layanan">
+        <RoomDoors />
+      </section>
 
       <section className="border-b border-white/[0.08] px-5 py-20 md:px-10 lg:px-16">
         <div className="mx-auto grid max-w-[1500px] gap-5 sm:grid-cols-2 xl:grid-cols-3">

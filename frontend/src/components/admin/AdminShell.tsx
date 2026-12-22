@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Activity, Bell, Building2, ChevronRight, FileText, Film, Headset, LayoutDashboard, LogOut, Menu, Package, Palette, Receipt, ScrollText, Search, Settings, ShieldAlert, ShoppingBag, Users, Wallet, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Gamepad2 } from 'lucide-react';
 import { BRAND_NAME, getBrandLogo } from '@/lib/branding';
 import type { BrandSettings } from '@/hooks/useBrand';
 import type { AdminNotificationsState } from '@/hooks/useNotifications';
@@ -78,6 +79,9 @@ export default function AdminShell({ children, brand, adminName, adminInitials, 
       { icon: Package, label: 'Kelola Produk', path: '/admin/products', badge: 0 },
       { icon: ShieldAlert, label: 'Moderasi Toko', path: '/admin/moderasi-toko', badge: 0 },
       { icon: Film, label: 'Showcase', path: '/admin/showcase', badge: 0 },
+      { icon: Film, label: 'Wedding Content', path: '/admin/showcase/wcc', badge: 0 },
+      { icon: Gamepad2, label: 'Rental PS', path: '/admin/rental', badge: 0 },
+      { icon: FileText, label: 'Studio Undangan', path: '/admin/undangan', badge: 0 },
       { icon: FileText, label: 'Konten Situs', path: '/admin/landing-content', badge: 0 },
       { icon: Palette, label: 'Branding', path: '/admin/brand', badge: 0 },
     ] },

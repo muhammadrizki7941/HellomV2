@@ -10,15 +10,9 @@ export const CURTAIN_DURATION = 0.55;
 /** Stagger between hero title lines. */
 export const LINE_STAGGER = 0.08;
 
-/**
- * Seconds to wait before a page's first-screen reveal starts: after the preloader
- * on the first visit, or while the curtain is lifting on navigation.
- */
+/** Seconds to wait before a page's first-screen reveal starts. */
 export const RevealDelayContext = createContext(0);
 export const useRevealDelay = () => useContext(RevealDelayContext);
-
-/** Title of the page being navigated to (shown in the middle of the curtain). */
-export const DestinationTitleContext = createContext('');
 
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
