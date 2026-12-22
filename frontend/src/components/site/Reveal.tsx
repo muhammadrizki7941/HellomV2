@@ -51,7 +51,7 @@ export function RevealText({
 }
 
 /**
- * Fade + rise (24px). `onMount` plays right away (first screen, after the curtain);
+ * Fade + rise (24px). `onMount` plays right away on the first screen;
  * otherwise it plays once when the element scrolls into view.
  */
 export function Reveal({

@@ -35,6 +35,14 @@ return [
             'driver' => 'sync',
         ],
 
+        'wcc' => [
+            'driver' => 'database',
+            'table' => 'jobs',
+            'queue' => 'wcc',
+            'retry_after' => 1200,
+            'after_commit' => true,
+        ],
+
         'database' => [
             'driver' => 'database',
             'connection' => env('DB_QUEUE_CONNECTION'),

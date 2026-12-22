@@ -1,14 +1,5 @@
 import { Component, useEffect, useState, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
 import HellomMascot from './HellomMascot';
-
-/** Cosmetic feedback only: never intercepts clicks or delays routing. */
-export function RouteJourney() {
-  const { pathname } = useLocation();
-  // Do not distract cashiers during transactions or customer self-ordering.
-  if (/^\/(pos|order|customer)(\/|$)/.test(pathname)) return null;
-  return <div key={pathname} className="hellom-journey" aria-hidden="true"><HellomMascot />Menuju halaman berikutnya…</div>;
-}
 
 export function ConnectionNotice() {
   const [offline, setOffline] = useState(() => !navigator.onLine);

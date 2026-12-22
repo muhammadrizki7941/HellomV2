@@ -1,0 +1,103 @@
+.wcc {
+  --rose:#ffa4c0;
+  margin:auto;
+  width:min(91.5%,1600px);
+  padding:clamp(130px,11vw,192px) 0 70px;
+  position:relative;
+}
+.wcc::before {
+  content:'';
+  position:absolute;
+  inset:-100px -15% auto 25%;
+  height:650px;
+  background:radial-gradient(ellipse at 60% 30%,#ed668c1c,transparent 68%);
+  pointer-events:none;
+}
+.wcc-intro { display:flex; align-items:end; justify-content:space-between; gap:22px; position:relative }
+.wcc-intro span,.wcc-cta,.wcc-length,.wcc-info nav button { display:inline-flex; align-items:center; gap:10px }
+.wcc-intro span,.wcc-info small { font-size:11px; font-weight:700; color:var(--rose); letter-spacing:.22em; text-transform:uppercase }
+.wcc-intro h1 { font-size:clamp(44px,5.85vw,100px); line-height:1.07; margin:14px 0 }
+.wcc-intro em { font-family:Georgia,serif; color:var(--rose); font-weight:400; letter-spacing:-.05em }
+.wcc-intro p { font-size:clamp(15px,1.35vw,22px); color:#c2beca }
+.wcc-cta { background:var(--rose); padding:14px 22px; border-radius:100px; font-size:14px; font-weight:700; color:#180c15; box-shadow:0 5px 32px #ff76ad1a }
+.wcc-cta:hover { background:#ffcadb }
+.wcc-filters { position:relative; display:flex; flex-wrap:wrap; gap:9px; padding:6px; margin:32px -6px 12px }
+.wcc .wcc-filters button { max-width:100%; white-space:normal; overflow-wrap:anywhere }
+.wcc-filters button,.wcc-feedback button,.wcc-info nav button {
+  padding:10px 18px; border-radius:40px; border:1px solid #ffffff29; background:#ffffff05; color:#d9d5df;
+  font-size:14px; white-space:nowrap;
+}
+.wcc-filters button[aria-pressed=true],.wcc-filters button:hover,.wcc-info button[aria-pressed=true] { background:#ff98c01c; border-color:#ffa4c0a6; color:#ffc2db }
+.wcc-demo { margin:0 0 16px; color:#b2abba; font-size:12px }
+.wcc-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:min(2.47vw,43px); gap:0 clamp(14px,1.4vw,26px) }
+.wcc-tile {
+  grid-row:span 13; margin-bottom:clamp(14px,1.4vw,26px);
+  display:block; position:relative; overflow:hidden; border-radius:22px; isolation:isolate;
+  background:#1d1a20; box-shadow:0 10px 22px #0004;
+}
+.wcc-tile:nth-child(5n+1) { grid-row:span 15 }
+.wcc-tile:nth-child(5n+2),.wcc-tile:nth-child(5n+4) { grid-row:span 11 }
+.wcc-tile:nth-child(5n+3) { grid-row:span 14 }
+.wcc-grid .wcc-tile.is-featured { grid-row:span 16 }
+.wcc-tile img,.wcc-tile video,.wcc-tile::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.wcc-tile::after { content:''; border-radius:inherit; box-shadow:inset 0 0 0 1px #ffffff24; background:linear-gradient(transparent 55%,#08060ce3); z-index:1 }
+.wcc-tile:hover::after { box-shadow:inset 0 0 0 2px var(--rose) }
+.wcc-length,.wcc-sample { position:absolute; top:14px; left:14px; font-size:12px; gap:5px; padding:5px 9px; border-radius:20px; background:#110c13a1; backdrop-filter:blur(14px); color:white }
+.wcc-sample { left:auto; right:14px; font-size:10px; letter-spacing:.08em }
+.wcc-caption { position:absolute; bottom:0; left:0; right:0; z-index:2; display:grid; gap:5px; padding:8%; overflow-wrap:anywhere }
+.wcc-caption small { text-transform:uppercase; font-size:10px; letter-spacing:.18em; font-weight:600; color:#ffdee9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.wcc-caption strong { font-size:clamp(18px,1.55vw,28px); line-height:1.12; letter-spacing:-.035em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.wcc-feedback { text-align:center; padding:32px 0; color:#cfc7d1 }
+html:has(.wcc-player[open]) { overflow:hidden }
+.wcc-player {
+  color:white; background:#12111a; margin:auto; border:1px solid #ffffff24; border-radius:25px;
+  max-height:94dvh; width:min(92vw,calc(48dvh + 335px)); padding:0; overflow:auto;
+}
+.wcc-player[open] { display:grid; grid-template-columns:minmax(0,1fr) 335px; align-items:center }
+.wcc-player::backdrop { background:#04050cea; backdrop-filter:blur(10px) }
+.wcc-screen { background:black; position:relative; height:84dvh; display:grid; align-items:center; touch-action:pan-x }
+.wcc-screen video { width:100%; height:100%; max-height:84dvh; object-fit:contain }
+.wcc-screen p { text-align:center }
+.wcc-close,.wcc-switch button { display:grid; place-items:center; background:#13121baf; border:1px solid #ffffff35; width:42px; height:42px; border-radius:50% }
+.wcc-close { position:absolute; top:14px; left:14px; z-index:1 }
+.wcc-switch { position:absolute; top:42%; right:12px; display:grid; gap:10px }
+.wcc-switch button:disabled { opacity:.35 }
+.wcc-info { padding:28px; min-width:0; overflow-wrap:anywhere }
+.wcc-info h2 { font-size:32px; line-height:1.1; margin-top:15px }
+.wcc-info p { margin:18px 0; line-height:1.6; font-size:14px; color:#cfc7d1; max-height:25vh; overflow:auto; white-space:pre-line }
+.wcc-info nav { margin-top:22px; display:flex; gap:8px; flex-wrap:wrap }
+.wcc-info nav button { font-size:12px; padding:10px; gap:5px }
+@media(min-width:1550px) {
+  .wcc-grid { grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:min(2vw,35px) }
+}
+@media(max-width:970px) {
+  .wcc-grid { grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:3.4vw }
+}
+@media(max-width:740px) {
+  .wcc { padding-top:100px }
+  .wcc-intro { display:block }
+  .wcc-intro h1 { font-size:clamp(37px,8.8vw,55px) }
+  .wcc-intro span { font-size:9px; letter-spacing:.16em }
+  .wcc-cta { font-size:12px; padding:11px 16px }
+  .wcc-intro .wcc-cta { margin-top:17px }
+  .wcc-filters { margin-top:14px }
+  .wcc-filters button { padding:9px 13px; font-size:13px }
+  .wcc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:5.1vw; column-gap:11px }
+  .wcc-tile { border-radius:16px; margin-bottom:11px }
+  .wcc-caption strong { font-size:16px }
+  .wcc-caption small { font-size:9px }
+  .wcc-length,.wcc-sample { left:9px; top:10px; font-size:10px }
+  .wcc-sample { left:auto; right:9px; font-size:9px }
+  .wcc-player[open] { display:block; margin:0; width:100%; max-width:none; height:100dvh; max-height:none; border:none; border-radius:0 }
+  .wcc-screen,.wcc-screen video { height:65dvh; max-height:65dvh }
+  .wcc-info { padding:16px }
+  .wcc-info h2 { margin-top:4px; font-size:22px }
+  .wcc-info p { margin:8px 0; font-size:12px }
+  .wcc-info nav { margin-top:10px }
+  .wcc-info nav a { order:-1 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .wcc-tile { transition:transform .3s ease }
+  .wcc-tile:hover { transform:translateY(-4px) }
+  .wcc-player[open] { animation:space-arrive .28s ease-out }
+}

@@ -1,32 +1,8 @@
 import { useState } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import useBrand from '@/hooks/useBrand';
-import { BRAND_LOGO_PATH } from '@/lib/branding';
-
-// Shared frame of the account pages (register, invitation, reset password): Hellom logo,
-// one centered column on near-black, gold accent. Deliberately plain.
-export function AuthShell({ children, wide = false, aside }: { children: ReactNode; wide?: boolean; aside?: ReactNode }) {
-  const { brand, logoSrc } = useBrand();
-
-  return (
-    <div className="flex min-h-[100svh] flex-col bg-[#050505] text-[#F5F5F2]">
-      <header className="flex items-center justify-between px-6 py-5">
-        <Link to="/" className="inline-flex min-h-11 items-center gap-2.5" aria-label={`${brand.app_name || 'Hellom'} — beranda`}>
-          <img src={logoSrc || BRAND_LOGO_PATH} alt="" className="h-8 w-8 rounded-lg object-contain" draggable={false} />
-          <span className="text-lg font-black tracking-tight">Hell<span className="text-[#F6B400]">om</span></span>
-        </Link>
-        {aside}
-      </header>
-      <main className="flex flex-1 items-start justify-center px-5 pb-12 pt-4 sm:items-center">
-        <section className={cn('w-full', wide ? 'max-w-md' : 'max-w-sm')}>{children}</section>
-      </main>
-      <footer className="px-6 pb-6 text-center text-xs text-white/35">{brand.footer_text || `© ${new Date().getFullYear()} Hellom`}</footer>
-    </div>
-  );
-}
+export { default as AuthShell } from '@/components/site/AccountFrame';
 
 export const authInputClass =
   'h-12 w-full rounded-xl border border-white/[0.12] bg-white/[0.03] px-4 text-base text-white placeholder:text-white/30 transition focus:border-[#F6B400] focus:outline-none focus:ring-4 focus:ring-[#F6B400]/20 read-only:cursor-default read-only:text-white/70 aria-[invalid=true]:border-rose-400/60';

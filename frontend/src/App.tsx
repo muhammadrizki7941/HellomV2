@@ -1,12 +1,13 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { Navigate, Routes, Route, useParams, useLocation, useNavigate } from 'react-router-dom';
+import BuyerLayout from '@/layouts/BuyerLayout';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { Navigate, Routes, Route, useParams, useNavigate } from 'react-router-dom';
 import useBrand from '@/hooks/useBrand';
 import PlatformTracking from '@/components/PlatformTracking';
 import CheckoutQueryLauncher from '@/components/CheckoutQueryLauncher';
-import HellomLoading from '@/components/HellomLoading';
+import RouteFallback from '@/components/RouteFallback';
 import { clearSession, getSessionUser } from '@/lib/hellomApi';
 import { usePermissions } from '@/hooks/usePermissions';
-import { RouteJourney, ConnectionNotice, PageErrorBoundary, ServiceNotice } from '@/components/MascotFeedback';
+import { ConnectionNotice, PageErrorBoundary, ServiceNotice } from '@/components/MascotFeedback';
 const MarketingAnalytics = lazy(() => import('@/pages/admin/MarketingAnalytics'));
 import {
   AplikasiDetailPage,
@@ -21,6 +22,14 @@ import {
   WawasanPage,
 } from '@/pages/site';
 const PublicLayout = lazy(() => import('@/layouts/PublicLayout'));
+const WccPage = lazy(() => import('@/pages/site/WccPage'));
+const RentalPage = lazy(() => import('@/pages/site/RentalPage'));
+const RentalMemberPage = lazy(() => import('@/pages/member/RentalMemberPage'));
+const InviteCatalog = lazy(() => import('@/invitations/Catalog'));
+const InviteEvent = lazy(() => import('@/invitations/Event'));
+const InviteStudio = lazy(() => import('@/invitations/Studio'));
+const RentalDesk = lazy(() => import('@/pages/admin/RentalDesk'));
+const WccStudio = lazy(() => import('@/pages/admin/WccStudio'));
 const PublicPage = lazy(() => import('@/pages/public/PublicPage'));
 const OrderStatusPage = lazy(() => import('@/pages/public/OrderStatusPage'));
 const CheckoutPage = lazy(() => import('@/pages/public/CheckoutPage'));
@@ -105,19 +114,6 @@ function InsightRedirect() {
   return <Navigate to={`/wawasan/${slug}`} replace />;
 }
 
-function RouteFallback() {
-  const { pathname } = useLocation();
-  const [showLoader, setShowLoader] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShowLoader(true), 500);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!showLoader) return null;
-  return <HellomLoading label={pathname.startsWith('/pos') ? 'Memuat POS...' : 'Menyiapkan halaman...'} />;
-}
-
 function FirstLoginPasswordGate({ children }: { children: ReactNode }) {
   const user = getSessionUser<{ must_change_password?: boolean }>();
 
@@ -159,7 +155,6 @@ export default function App() {
 
   return (
     <>
-    <RouteJourney />
     <ConnectionNotice />
     <ServiceNotice />
     <PageErrorBoundary>
@@ -168,11 +163,16 @@ export default function App() {
       <CheckoutQueryLauncher />
       <AuthRevocationHandler />
       <Routes>
-        {/* Public site: persistent navbar/footer, curtain transitions between pages */}
+        {/* Public site: persistent navbar/footer */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<BerandaPage />} />
           <Route path="/tentang" element={<TentangPage />} />
           <Route path="/layanan" element={<LayananPage />} />
+          <Route path="/layanan/wcc" element={<WccPage />} />
+          <Route path="/layanan/rental-ps" element={<RentalPage />} />
+          <Route path="/undangan" element={<InviteCatalog />} />
+          <Route path="/undangan/tema/:slug" element={<InviteCatalog />} />
+          <Route path="/layanan/wcc/karya/:slug" element={<WccPage />} />
           <Route path="/aplikasi" element={<AplikasiPage />} />
           <Route path="/aplikasi/:slug" element={<AplikasiDetailPage />} />
           <Route path="/produk" element={<ProdukPage />} />
@@ -180,18 +180,25 @@ export default function App() {
           <Route path="/wawasan" element={<WawasanPage />} />
           <Route path="/wawasan/:slug" element={<WawasanDetailPage />} />
           <Route path="/kontak" element={<KontakPage />} />
+          {/* Legal & Info Pages (public) */}
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/refund-policy" element={<RefundPolicyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
         </Route>
 
         {/* Other public routes */}
-        {/* Buyer thank-you / order status (payment return URL). */}
-        <Route path="/pesanan/:reference" element={<OrderStatusPage />} />
-        <Route path="/checkout-pos" element={<PosCheckoutRoute />} />
-        <Route path="/pembayaran/:token" element={<PosPaymentStatusPage />} />
-        {/* Hellom Page selling: checkout, buyer access page, order lookup, policies. */}
-        <Route path="/beli/:productId" element={<CheckoutPage />} />
-        <Route path="/akses/:token" element={<AccessPage />} />
-        <Route path="/cek-pesanan" element={<OrderLookupPage />} />
-        <Route path="/kebijakan/:slug" element={<SellerPolicyPage />} />
+        <Route element={<BuyerLayout />}>
+          {/* Buyer thank-you / order status (payment return URL). */}
+          <Route path="/pesanan/:reference" element={<OrderStatusPage />} />
+          <Route path="/checkout-pos" element={<PosCheckoutRoute />} />
+          <Route path="/pembayaran/:token" element={<PosPaymentStatusPage />} />
+          {/* Hellom Page selling: checkout, buyer access page, order lookup, policies. */}
+          <Route path="/beli/:productId" element={<CheckoutPage />} />
+          <Route path="/akses/:token" element={<AccessPage />} />
+          <Route path="/cek-pesanan" element={<OrderLookupPage />} />
+          <Route path="/kebijakan/:slug" element={<SellerPolicyPage />} />
+          <Route path="/reset-pin-pos" element={<PosPinResetPage />} />
+        </Route>
         <Route path="/p/demo" element={<PublicPage />} />
         <Route path="/p/landingpage/:organizationSlug" element={<PublicPage />} />
         <Route path="/p/domain/:domain" element={<PublicPage />} />
@@ -199,7 +206,6 @@ export default function App() {
         <Route path="/invitation/accept" element={<InvitationAcceptPage />} />
         <Route path="/undangan-admin" element={<AdminInvitationPage />} />
         <Route path="/berhenti-langganan" element={<UnsubscribePage />} />
-        <Route path="/reset-pin-pos" element={<PosPinResetPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/login/kasir" element={<StaffLoginPage />} />
         <Route path="/auth/change-password" element={<ForcePasswordChangePage />} />
@@ -219,10 +225,6 @@ export default function App() {
         <Route path="/produk/:slug/checkout" element={<GuestProductCheckoutPage />} />
         <Route path="/auth/magic" element={<MagicLoginPage />} />
 
-        {/* Legal & Info Pages (public) */}
-        <Route path="/faq" element={<FaqPage />} />
-        <Route path="/refund-policy" element={<RefundPolicyPage />} />
-        <Route path="/terms" element={<TermsPage />} />
         {/* Old URLs from the single-page site */}
         <Route path="/contact" element={<Navigate to="/kontak" replace />} />
         <Route path="/insights" element={<Navigate to="/wawasan" replace />} />
@@ -233,6 +235,8 @@ export default function App() {
             The longer /p/landingpage/:organizationSlug route below stays for old links. */}
         <Route path="/:organizationSlug" element={<PublicPage />} />
 
+        <Route path="/undangan/acara/:slug" element={<InviteEvent />} />
+        <Route path="/undangan/tema/:slug/demo" element={<InviteEvent demo />} />
         {/* Member Routes (Protected) */}
         <Route path="/dashboard" element={<FirstLoginPasswordGate><DashboardLayout /></FirstLoginPasswordGate>}>
           <Route index element={<DashboardHome />} />
@@ -246,6 +250,8 @@ export default function App() {
           <Route path="products/:slug" element={<ConsumerProductDetail />} />
           <Route path="products/:slug/checkout" element={<ConsumerProductDetail />} />
           <Route path="my-purchases" element={<MyPurchases />} />
+          <Route path="undangan/:id?" element={<InviteStudio />} />
+          <Route path="rental" element={<RentalMemberPage />} />
           <Route path="apps/landing-builder" element={<LandingBuilder />} />
           <Route path="apps/hpp" element={<HppApp />} />
           <Route path="apps/pos" element={<PosAccess />} />
@@ -289,6 +295,9 @@ export default function App() {
           <Route path="keuangan-penjual" element={<AdminSellerFinance />} />
           <Route path="moderasi-toko" element={<AdminLandingModeration />} />
           <Route path="showcase" element={<ShowcaseManagement />} />
+          <Route path="showcase/wcc" element={<WccStudio />} />
+          <Route path="rental" element={<RentalDesk />} />
+          <Route path="undangan/:id?" element={<InviteStudio admin />} />
           <Route path="landing-content" element={<LandingContentManagement />} />
           <Route path="brand" element={<BrandSettings />} />
           <Route path="settings" element={<AdminSettings />} />

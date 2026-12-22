@@ -1,5 +1,4 @@
-// Public site navigation: one source for the navbar, footer, curtain titles and
-// old #hash redirects.
+// Public site navigation: one source for the navbar, footer and old #hash redirects.
 
 export type SitePage = {
   path: string;
@@ -18,15 +17,6 @@ export const SITE_PAGES: SitePage[] = [
   { path: '/wawasan', label: 'Wawasan', hash: '#insights' },
   { path: '/kontak', label: 'Kontak', hash: '#contact' },
 ];
-
-/** Big title shown in the curtain while navigating to `pathname`. */
-export function curtainTitleFor(pathname: string): string {
-  if (pathname === '/') return 'Beranda';
-  const match = [...SITE_PAGES]
-    .filter((page) => page.path !== '/')
-    .find((page) => pathname === page.path || pathname.startsWith(`${page.path}/`));
-  return match?.label ?? 'Hellom';
-}
 
 export function pathForLegacyHash(hash: string): string | null {
   return SITE_PAGES.find((page) => page.hash === hash)?.path ?? null;

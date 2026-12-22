@@ -1,0 +1,75 @@
+/* Keep payment instruments and seller content on their existing high-contrast surfaces. */
+.space-buyer>header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:auto;
+  width:min(91.5%,1440px);
+  padding:20px 0;
+}
+.space-buyer>header a { display:inline-flex; align-items:center; gap:8px; font-size:14px }
+.space-buyer>main {
+  min-height:calc(100svh - 84px);
+  color:#f5f7ff;
+  background:transparent;
+}
+.space-buyer>main>.flex:not(.bg-white),.space-buyer>main.flex>div:not(.bg-white) .text-zinc-500 { color:#c8cedf }
+.space-buyer>main :is(.bg-white,.bg-white\/95),.space-buyer .space-bill { color:#161923 }
+.space-buyer>main :is(.rounded-3xl,.shadow-xl).bg-white,.space-buyer .space-bill {
+  border:1px solid #ffc62580;
+  box-shadow:0 0 0 5px #ffffff09,0 12px 42px #0006,0 0 28px #ffbf2012;
+}
+.space-buyer>main>header.bg-white,.space-buyer .space-bill>header {
+  background:radial-gradient(ellipse at top left,#293352,transparent 75%),#10131c;
+  color:white;
+  border-color:#ffc6255c;
+}
+.space-buyer .space-bill>header :is(h2,p),.space-buyer>main>header span.text-zinc-500 { color:#f5f6fd }
+.space-buyer .space-bill>header button { color:#c2cce3 }
+.space-buyer .space-bill>header button:hover { background:#ffffff1c }
+.space-buyer>main>header .text-emerald-700 { color:#64e1b7 }
+.space-buyer>main>div>a.mb-6 { color:#ffe299 }
+.space-buyer>main :is(a,button).bg-zinc-900,.space-buyer>main :is(a,button).bg-gray-900 {
+  background:#ffc625;
+  color:#0a0d15;
+  border-radius:50px;
+}
+.space-buyer>main .buyer-lookup,.space-buyer>main article.rounded-3xl.bg-white {
+  background:linear-gradient(145deg,#1a202e,#0c101a);
+  color:white;
+  padding:clamp(22px,4vw,38px);
+}
+.space-buyer :is(.buyer-lookup,article.rounded-3xl) :is(.text-zinc-500,.text-zinc-700) { color:#c2cadb }
+.space-buyer .buyer-lookup input { background:#070c16; border-color:#39425a; color:white }
+.space-buyer .buyer-lookup input:focus { border-color:#ffc625 }
+.space-buyer .buyer-lookup .text-rose-600 { color:#ffa0b0 }
+.space-buyer :is(.buyer-lookup,article.rounded-3xl) h1 { font-size:clamp(26px,3vw,36px); line-height:1.15; margin-bottom:12px }
+.space-buyer article.rounded-3xl h2 { color:#ffc625 }
+.space-sky.shop-footer { min-height:0; border-top:1px solid #ffc62559 }
+.shop-footer a:hover,.shop-empty a:hover { color:#ffcb42 }
+.shop-empty .text-zinc-500 { color:#c4cbdc }
+.shop-empty .text-red-600 { color:#ff9eac }
+.shop-empty .bg-black { background:#ffc625; color:#0d1019; border-radius:24px }
+.shop-empty .bg-black:hover { color:#0d1019; background:#ffda69 }
+.space-store {
+  background:radial-gradient(ellipse at 20% 0,#28334a,transparent 40%),radial-gradient(ellipse at 85% 40%,#241d38,transparent 50%),#080b11;
+}
+.space-store>div.mx-auto:first-child {
+  min-height:100svh;
+  background:#fff;
+  box-shadow:0 0 0 1px #ffc62566,0 0 34px #86eeff18;
+}
+.space-store :is(h1,h2,h3) { font-family:var(--font-family-body); letter-spacing:-.02em }
+.space-store #home,.space-store>div.mx-auto:first-child>.sticky:first-child {
+  padding:16px;
+  border-radius:22px;
+  background:linear-gradient(120deg,#1e2840,#10121a);
+  border:1px solid #ffc62566;
+  color:#fff;
+  box-shadow:0 8px 22px #15182724;
+}
+.space-store #home :is(h1,h2,p),.space-store>div.mx-auto:first-child>.sticky:first-child :is(h1,h2,p) { color:#f9faff }
+.space-store>div.mx-auto:first-child>.sticky:first-child button { background:white }
+@media(min-width:640px) {
+  .space-store>div.mx-auto:first-child { border-radius:26px; padding-top:20px }
+}

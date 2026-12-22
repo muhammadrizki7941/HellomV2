@@ -143,7 +143,7 @@ export default function PosPaymentStatusPage() {
       <div className="mx-auto max-w-3xl">
         <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-zinc-700 hover:text-zinc-950">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-amber-300"><ShieldCheck className="h-5 w-5" /></span>
-          Hellom · Pembayaran POS
+          Pembayaran POS
         </Link>
 
         <section className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white shadow-xl shadow-zinc-900/5">

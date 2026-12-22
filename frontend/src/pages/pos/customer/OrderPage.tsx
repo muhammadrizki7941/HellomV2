@@ -1002,7 +1002,7 @@ export default function OrderPage() {
 
   if (outletChoices && organizationSlug && !tableToken && !outletParam) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] text-[#1A1A1A]">
+      <div className="space-store min-h-screen bg-[#FFFFFF] text-[#1A1A1A]">
         <div className="mx-auto max-w-[430px] px-4 py-8">
           <h1 className="text-xl font-bold">Pilih Outlet / Cabang</h1>
           <p className="mt-1 mb-5 text-sm text-zinc-500">Pilih cabang yang ingin Anda pesan. Menu & lokasi tiap cabang bisa berbeda.</p>
@@ -1033,8 +1033,8 @@ export default function OrderPage() {
 
   return (
     <div
-      className="min-h-screen text-[#1A1A1A]"
-      style={{ background: '#FFFFFF', paddingBottom: 'calc(11rem + env(safe-area-inset-bottom))' }}
+      className="space-store min-h-screen text-[#1A1A1A]"
+      style={{ paddingBottom: 'calc(11rem + env(safe-area-inset-bottom))' }}
     >
       <div className="mx-auto max-w-[430px] px-4 py-5">
         <header id="home" className="mb-5 flex items-center gap-3">

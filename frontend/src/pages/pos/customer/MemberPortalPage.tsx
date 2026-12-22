@@ -196,7 +196,7 @@ export default function MemberPortalPage() {
 
   return (
     <div
-      className="min-h-screen bg-[#F9F9F9]"
+      className="space-store min-h-screen bg-[#F9F9F9]"
       style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' }}
     >
       <div className="mx-auto max-w-[430px]">

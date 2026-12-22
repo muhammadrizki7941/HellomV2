@@ -43,6 +43,17 @@ return [
             'transaction_mode' => 'DEFERRED',
         ],
 
+        'invites' => [
+            'driver' => 'mysql',
+            'host' => env('INVITES_DB_HOST', env('DB_HOST', '127.0.0.1')),
+            'port' => env('INVITES_DB_PORT', env('DB_PORT', '3306')),
+            'database' => env('INVITES_DB_DATABASE', 'hellom_invites'),
+            'username' => env('INVITES_DB_USERNAME', env('DB_USERNAME')),
+            'password' => env('INVITES_DB_PASSWORD', env('DB_PASSWORD')),
+            'charset' => 'utf8mb4', 'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '', 'strict' => true,
+        ],
+
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),

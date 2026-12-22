@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ExternalLink, Play, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { getImageUrl } from '@/lib/hellomApi';
 import PageHero, { usePageMeta } from '@/components/site/PageHero';
 import { Reveal } from '@/components/site/Reveal';
@@ -107,7 +108,9 @@ export default function PortofolioPage() {
         eyebrow="Portofolio"
         lines={['Beberapa karya dan', <span key="p" className="text-[#F6B400]">proyek pilihan.</span>]}
         intro="Klik salah satu proyek untuk melihat cerita dan hasilnya."
-      />
+      >
+        <Link className="inline-flex items-center gap-3 rounded-full bg-pink-300 px-5 py-3 font-semibold text-zinc-950" to="/layanan/wcc"><Play size={17} /> Galeri Wedding Content</Link>
+      </PageHero>
 
       <section className="px-5 py-16 md:px-10 lg:px-16">
         <div className="mx-auto max-w-[1500px]">

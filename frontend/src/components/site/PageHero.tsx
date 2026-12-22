@@ -1,3 +1,4 @@
+import SpaceEmblem from './SpaceEmblem';
 import type { ReactNode } from 'react';
 import useBrand from '@/hooks/useBrand';
 import useSeo from '@/hooks/useSeo';
@@ -34,25 +35,28 @@ export default function PageHero({
   compact?: boolean;
 }) {
   return (
-    <section className={`border-b border-white/[0.08] px-5 md:px-10 lg:px-16 ${compact ? 'pb-12 pt-32 md:pt-36' : 'pb-16 pt-36 md:pb-24 md:pt-44'}`}>
-      <div className="mx-auto max-w-[1500px]">
-        <Reveal onMount>
-          <SectionLabel>{eyebrow}</SectionLabel>
-        </Reveal>
-        <RevealText
-          lines={lines}
-          className={`max-w-5xl font-display font-medium leading-[1.02] text-[#F5F5F2] ${compact ? 'text-4xl md:text-6xl' : 'text-5xl md:text-7xl lg:text-8xl'}`}
-        />
-        {intro ? (
-          <Reveal onMount delay={0.25}>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-[#A1A1A6]">{intro}</p>
+    <section className={`space-hero border-b border-white/[0.08] px-5 md:px-10 lg:px-16 ${compact ? 'pb-12 pt-32 md:pt-36' : 'pb-16 pt-36 md:pb-24 md:pt-44'}`}>
+      <div className="space-hero-grid mx-auto max-w-[1500px]">
+        <div>
+          <Reveal onMount>
+            <SectionLabel>{eyebrow}</SectionLabel>
           </Reveal>
-        ) : null}
-        {children ? (
-          <Reveal onMount delay={0.35} className="mt-9">
-            {children}
-          </Reveal>
-        ) : null}
+          <RevealText
+            lines={lines}
+            className={`max-w-5xl font-display font-medium leading-[1.02] text-[#F5F5F2] ${compact ? 'text-4xl md:text-6xl' : 'text-5xl md:text-7xl lg:text-8xl'}`}
+          />
+          {intro ? (
+            <Reveal onMount delay={0.25}>
+              <p className="mt-7 max-w-2xl text-base leading-8 text-[#A1A1A6]">{intro}</p>
+            </Reveal>
+          ) : null}
+          {children ? (
+            <Reveal onMount delay={0.35} className="mt-9">
+              {children}
+            </Reveal>
+          ) : null}
+          </div>
+        <SpaceEmblem name={eyebrow} />
       </div>
     </section>
   );
